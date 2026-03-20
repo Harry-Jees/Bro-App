@@ -1,0 +1,4 @@
+# No external packages required.
+# This project uses only Python standard library modules:
+# - tkinter
+# - sqlite3
