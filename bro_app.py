@@ -25,9 +25,13 @@ class MySQLDatabase:
             )
             if self.connection.is_connected():
                 self.create_table()
+                print("✅ Connected to MySQL database successfully!")
         except Error as e:
-            messagebox.showerror("Database Error", f"Failed to connect to MySQL: {e}")
-            # Create database if it doesn't exist
+            print(f"❌ MySQL Connection Error: {e}")
+            print("💡 Please ensure MySQL server is running and credentials are correct.")
+            print("   1. Start MySQL service")
+            print("   2. Or modify database credentials in the code")
+            # Try to create database if it doesn't exist
             self.create_database()
 
     def create_database(self):
@@ -39,13 +43,18 @@ class MySQLDatabase:
             )
             cursor = connection.cursor()
             cursor.execute("CREATE DATABASE IF NOT EXISTS bro_app_db")
+            print("✅ Database 'bro_app_db' created successfully!")
             connection.commit()
             cursor.close()
             connection.close()
             # Now connect to the created database
             self.connect()
         except Error as e:
-            messagebox.showerror("Database Error", f"Failed to create database: {e}")
+            print(f"❌ Failed to create database: {e}")
+            print("💡 Please start MySQL server first:")
+            print("   - Windows: Start MySQL from Services")
+            print("   - Or run: net start mysql")
+            self.connection = None  # Set to None so other methods know DB is unavailable
 
     def create_table(self):
         try:
@@ -64,6 +73,10 @@ class MySQLDatabase:
             messagebox.showerror("Database Error", f"Failed to create table: {e}")
 
     def fetch_notes(self):
+        if not self.connection:
+            print("❌ Database not available - MySQL not running")
+            return []
+
         try:
             cursor = self.connection.cursor()
             cursor.execute("SELECT id, title, details FROM notes ORDER BY created_at DESC")
@@ -71,10 +84,14 @@ class MySQLDatabase:
             cursor.close()
             return results
         except Error as e:
-            messagebox.showerror("Database Error", f"Failed to fetch notes: {e}")
+            print(f"❌ Failed to fetch notes: {e}")
             return []
 
     def add_note(self, title, details):
+        if not self.connection:
+            print("❌ Database not available - MySQL not running")
+            return False
+
         try:
             cursor = self.connection.cursor()
             cursor.execute("INSERT INTO notes (title, details) VALUES (%s, %s)", (title, details))
@@ -82,10 +99,14 @@ class MySQLDatabase:
             cursor.close()
             return True
         except Error as e:
-            messagebox.showerror("Database Error", f"Failed to add note: {e}")
+            print(f"❌ Failed to add note: {e}")
             return False
 
     def delete_note(self, note_id):
+        if not self.connection:
+            print("❌ Database not available - MySQL not running")
+            return False
+
         try:
             cursor = self.connection.cursor()
             cursor.execute("DELETE FROM notes WHERE id = %s", (note_id,))
@@ -93,7 +114,7 @@ class MySQLDatabase:
             cursor.close()
             return True
         except Error as e:
-            messagebox.showerror("Database Error", f"Failed to delete note: {e}")
+            print(f"❌ Failed to delete note: {e}")
             return False
 
     def close(self):
@@ -126,15 +147,37 @@ class BroApp:
         # Create notes display frame
         self.create_notes_frame()
 
-        # Status label
-        self.status_label = ctk.CTkLabel(
-            self.main_frame,
-            text="Ready to help!",
+        # Status label with database status
+        status_frame = ctk.CTkFrame(self.main_frame)
+        status_frame.pack(pady=5, padx=20, fill="x")
+
+        self.db_status_label = ctk.CTkLabel(
+            status_frame,
+            text="🔄 Connecting to database...",
             font=("Arial", 10)
         )
-        self.status_label.pack(pady=10)
+        self.db_status_label.pack(side="left", padx=10)
+
+        self.retry_button = ctk.CTkButton(
+            status_frame,
+            text="Retry Connection",
+            command=self.retry_database_connection,
+            width=120,
+            height=25,
+            fg_color="orange",
+            hover_color="darkorange"
+        )
+        self.retry_button.pack(side="right", padx=10)
+
+        self.status_label = ctk.CTkLabel(
+            status_frame,
+            text="Initializing...",
+            font=("Arial", 10)
+        )
+        self.status_label.pack(side="right", padx=10)
 
         # Load initial notes
+        self.update_database_status()
         self.refresh_notes()
 
     def create_input_frame(self):
@@ -206,6 +249,9 @@ class BroApp:
             self.details_textbox.delete("1.0", "end")
             self.refresh_notes()
             self.status_label.configure(text="Note added successfully!")
+        else:
+            messagebox.showerror("Database Error", "Failed to save note. Check MySQL connection.")
+            self.status_label.configure(text="Failed to save note - check database connection")
 
     def refresh_notes(self):
         # Clear existing notes
@@ -215,18 +261,30 @@ class BroApp:
         notes = self.database.fetch_notes()
 
         if not notes:
-            no_notes_label = ctk.CTkLabel(
-                self.scrollable_frame,
-                text="No notes yet. Add your first note above!",
-                font=("Arial", 12, "italic")
-            )
-            no_notes_label.pack(pady=20)
+            if self.database.connection:
+                no_notes_label = ctk.CTkLabel(
+                    self.scrollable_frame,
+                    text="No notes yet. Add your first note above!",
+                    font=("Arial", 12, "italic")
+                )
+                no_notes_label.pack(pady=20)
+                self.status_label.configure(text="No notes found")
+            else:
+                error_label = ctk.CTkLabel(
+                    self.scrollable_frame,
+                    text="❌ Database not available\nPlease start MySQL server",
+                    font=("Arial", 12, "bold"),
+                    text_color="red"
+                )
+                error_label.pack(pady=20)
+                self.status_label.configure(text="Database not connected - MySQL not running")
             return
 
         for note_id, title, details in notes:
             self.create_note_widget(note_id, title, details)
 
         self.status_label.configure(text=f"Loaded {len(notes)} notes")
+        self.update_database_status()
 
     def create_note_widget(self, note_id, title, details):
         # Note frame
@@ -265,12 +323,23 @@ class BroApp:
         )
         delete_button.pack(pady=5, padx=10, anchor="e")
 
-    def delete_note(self, note_id):
-        if messagebox.askyesno("Confirm Delete", "Are you sure you want to delete this note?"):
-            if self.database.delete_note(note_id):
-                messagebox.showinfo("Success", "Note deleted successfully!")
-                self.refresh_notes()
-                self.status_label.configure(text="Note deleted successfully!")
+    def update_database_status(self):
+        if self.database.connection and self.database.connection.is_connected():
+            self.db_status_label.configure(text="🟢 Database Connected", text_color="green")
+            self.retry_button.pack_forget()  # Hide retry button when connected
+        else:
+            self.db_status_label.configure(text="🔴 Database Disconnected", text_color="red")
+            self.retry_button.pack(side="right", padx=10)  # Show retry button when disconnected
+
+    def retry_database_connection(self):
+        self.db_status_label.configure(text="🔄 Reconnecting...")
+        self.database.connect()
+        self.update_database_status()
+        if self.database.connection:
+            self.refresh_notes()
+            messagebox.showinfo("Success", "Database connection restored!")
+        else:
+            messagebox.showerror("Connection Failed", "Could not connect to MySQL. Please ensure MySQL server is running.")
 
     def run(self):
         self.root.mainloop()
