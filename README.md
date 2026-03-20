@@ -1,23 +1,39 @@
 # bro-app
 
-A simple HTML page for a fresh start.
+A simple Python app with CustomTkinter that displays "hi".
 
 ## What is included
 
-- `index.html`: A basic HTML page with Hello World interface
-- Clean, modern design with interactive button
-- No dependencies required
+- `app.py`: A simple CustomTkinter app that displays "hi"
+- Modern dark theme UI
+- Minimal, clean design
 
-## How to View
+## Prerequisites
 
-Simply open `index.html` in any web browser.
+- Python 3.7+
+
+## Quick Setup
+
+### 1. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Run the App
+```bash
+python app.py
+```
 
 ## Features
 
-- Simple HTML page with modern styling
-- Interactive button that updates status when clicked
-- Clean, minimal design
-- No server or dependencies required
+- Simple CustomTkinter window
+- Displays "hi" in large text
+- Dark theme
+- Minimal code for learning purposes
+
+## Dependencies
+
+- `customtkinter==5.2.2` - Modern UI library
 - Add new features by extending the `BroApp` class
 
 The app will automatically create the database and tables on first run.
