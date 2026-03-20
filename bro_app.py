@@ -1,197 +1,285 @@
-import sqlite3
-import tkinter as tk
+import customtkinter as ctk
+import mysql.connector
+from mysql.connector import Error
+from tkinter import messagebox
+import os
 from pathlib import Path
-from tkinter import messagebox, ttk
+
+# Set appearance mode and color theme
+ctk.set_appearance_mode("dark")
+ctk.set_default_color_theme("blue")
 
 
-DB_PATH = Path(__file__).with_name("bro_app.db")
+class MySQLDatabase:
+    def __init__(self):
+        self.connection = None
+        self.connect()
 
-
-class BroDatabase:
-    def __init__(self, db_path: Path):
-        self.connection = sqlite3.connect(db_path)
-        self.connection.execute(
-            """
-            CREATE TABLE IF NOT EXISTS notes (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                title TEXT NOT NULL,
-                details TEXT NOT NULL
+    def connect(self):
+        try:
+            self.connection = mysql.connector.connect(
+                host="localhost",
+                user="root",  # Change this to your MySQL username
+                password="",  # Change this to your MySQL password
+                database="bro_app_db"
             )
-            """
-        )
-        self.connection.commit()
+            if self.connection.is_connected():
+                self.create_table()
+        except Error as e:
+            messagebox.showerror("Database Error", f"Failed to connect to MySQL: {e}")
+            # Create database if it doesn't exist
+            self.create_database()
 
-    def fetch_notes(self) -> list[tuple[int, str, str]]:
-        cursor = self.connection.execute(
-            "SELECT id, title, details FROM notes ORDER BY id DESC"
-        )
-        return cursor.fetchall()
+    def create_database(self):
+        try:
+            connection = mysql.connector.connect(
+                host="localhost",
+                user="root",
+                password=""
+            )
+            cursor = connection.cursor()
+            cursor.execute("CREATE DATABASE IF NOT EXISTS bro_app_db")
+            connection.commit()
+            cursor.close()
+            connection.close()
+            # Now connect to the created database
+            self.connect()
+        except Error as e:
+            messagebox.showerror("Database Error", f"Failed to create database: {e}")
 
-    def add_note(self, title: str, details: str) -> None:
-        self.connection.execute(
-            "INSERT INTO notes (title, details) VALUES (?, ?)",
-            (title, details),
-        )
-        self.connection.commit()
+    def create_table(self):
+        try:
+            cursor = self.connection.cursor()
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS notes (
+                    id INT AUTO_INCREMENT PRIMARY KEY,
+                    title VARCHAR(255) NOT NULL,
+                    details TEXT NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            self.connection.commit()
+            cursor.close()
+        except Error as e:
+            messagebox.showerror("Database Error", f"Failed to create table: {e}")
 
-    def delete_note(self, note_id: int) -> None:
-        self.connection.execute("DELETE FROM notes WHERE id = ?", (note_id,))
-        self.connection.commit()
+    def fetch_notes(self):
+        try:
+            cursor = self.connection.cursor()
+            cursor.execute("SELECT id, title, details FROM notes ORDER BY created_at DESC")
+            results = cursor.fetchall()
+            cursor.close()
+            return results
+        except Error as e:
+            messagebox.showerror("Database Error", f"Failed to fetch notes: {e}")
+            return []
 
-    def close(self) -> None:
-        self.connection.close()
+    def add_note(self, title, details):
+        try:
+            cursor = self.connection.cursor()
+            cursor.execute("INSERT INTO notes (title, details) VALUES (%s, %s)", (title, details))
+            self.connection.commit()
+            cursor.close()
+            return True
+        except Error as e:
+            messagebox.showerror("Database Error", f"Failed to add note: {e}")
+            return False
+
+    def delete_note(self, note_id):
+        try:
+            cursor = self.connection.cursor()
+            cursor.execute("DELETE FROM notes WHERE id = %s", (note_id,))
+            self.connection.commit()
+            cursor.close()
+            return True
+        except Error as e:
+            messagebox.showerror("Database Error", f"Failed to delete note: {e}")
+            return False
+
+    def close(self):
+        if self.connection and self.connection.is_connected():
+            self.connection.close()
 
 
 class BroApp:
-    def __init__(self) -> None:
-        self.database = BroDatabase(DB_PATH)
-        self.root = tk.Tk()
-        self.root.title("Bro App")
-        self.root.geometry("720x480")
-        self.root.minsize(640, 420)
-        self.root.protocol("WM_DELETE_WINDOW", self.on_close)
+    def __init__(self):
+        self.database = MySQLDatabase()
+        self.root = ctk.CTk()
+        self.root.title("Bro App - MySQL + CustomTkinter")
+        self.root.geometry("900x600")
 
-        self.title_var = tk.StringVar()
+        # Create main frame
+        self.main_frame = ctk.CTkFrame(self.root)
+        self.main_frame.pack(pady=20, padx=20, fill="both", expand=True)
 
-        self.build_layout()
+        # Title
+        self.title_label = ctk.CTkLabel(
+            self.main_frame,
+            text="Bro App - Your Personal Assistant",
+            font=("Arial", 24, "bold")
+        )
+        self.title_label.pack(pady=20)
+
+        # Create input frame
+        self.create_input_frame()
+
+        # Create notes display frame
+        self.create_notes_frame()
+
+        # Status label
+        self.status_label = ctk.CTkLabel(
+            self.main_frame,
+            text="Ready to help!",
+            font=("Arial", 10)
+        )
+        self.status_label.pack(pady=10)
+
+        # Load initial notes
         self.refresh_notes()
 
-    def build_layout(self) -> None:
-        container = ttk.Frame(self.root, padding=16)
-        container.pack(fill="both", expand=True)
-        container.columnconfigure(0, weight=1)
-        container.columnconfigure(1, weight=1)
-        container.rowconfigure(1, weight=1)
+    def create_input_frame(self):
+        input_frame = ctk.CTkFrame(self.main_frame)
+        input_frame.pack(pady=10, padx=20, fill="x")
 
-        header = ttk.Label(
-            container,
-            text="Bro App",
-            font=("Segoe UI", 20, "bold"),
+        # Title input
+        title_label = ctk.CTkLabel(input_frame, text="Title:", font=("Arial", 12, "bold"))
+        title_label.grid(row=0, column=0, padx=10, pady=5, sticky="w")
+        self.title_entry = ctk.CTkEntry(input_frame, width=300, placeholder_text="Enter note title...")
+        self.title_entry.grid(row=0, column=1, padx=10, pady=5, sticky="ew")
+
+        # Details input
+        details_label = ctk.CTkLabel(input_frame, text="Details:", font=("Arial", 12, "bold"))
+        details_label.grid(row=1, column=0, padx=10, pady=5, sticky="nw")
+        self.details_textbox = ctk.CTkTextbox(input_frame, width=300, height=80, wrap="word")
+        self.details_textbox.grid(row=1, column=1, padx=10, pady=5, sticky="ew")
+
+        # Buttons
+        button_frame = ctk.CTkFrame(input_frame)
+        button_frame.grid(row=2, column=0, columnspan=2, pady=10)
+
+        self.add_button = ctk.CTkButton(
+            button_frame,
+            text="Add Note",
+            command=self.add_note,
+            width=120,
+            height=35
         )
-        header.grid(row=0, column=0, sticky="w")
+        self.add_button.pack(side="left", padx=10)
 
-        subheader = ttk.Label(
-            container,
-            text="Plain Python app with Tkinter and SQLite",
+        self.refresh_button = ctk.CTkButton(
+            button_frame,
+            text="Refresh",
+            command=self.refresh_notes,
+            width=120,
+            height=35,
+            fg_color="transparent",
+            border_width=2
         )
-        subheader.grid(row=0, column=1, sticky="e")
+        self.refresh_button.pack(side="left", padx=10)
 
-        form_frame = ttk.LabelFrame(container, text="Add Note", padding=16)
-        form_frame.grid(row=1, column=0, sticky="nsew", padx=(0, 8), pady=(16, 0))
-        form_frame.columnconfigure(0, weight=1)
-        form_frame.rowconfigure(3, weight=1)
+        # Configure grid weights
+        input_frame.grid_columnconfigure(1, weight=1)
 
-        ttk.Label(form_frame, text="Title").grid(row=0, column=0, sticky="w")
-        self.title_entry = ttk.Entry(form_frame, textvariable=self.title_var)
-        self.title_entry.grid(row=1, column=0, sticky="ew", pady=(4, 12))
+    def create_notes_frame(self):
+        # Notes display frame
+        notes_frame = ctk.CTkFrame(self.main_frame)
+        notes_frame.pack(pady=10, padx=20, fill="both", expand=True)
 
-        ttk.Label(form_frame, text="Details").grid(row=2, column=0, sticky="w")
-        self.details_text = tk.Text(form_frame, height=10, wrap="word")
-        self.details_text.grid(row=3, column=0, sticky="nsew", pady=(4, 12))
+        notes_label = ctk.CTkLabel(notes_frame, text="Your Notes:", font=("Arial", 16, "bold"))
+        notes_label.pack(pady=10)
 
-        button_row = ttk.Frame(form_frame)
-        button_row.grid(row=4, column=0, sticky="ew")
-        button_row.columnconfigure(0, weight=1)
-        button_row.columnconfigure(1, weight=1)
+        # Scrollable frame for notes
+        self.scrollable_frame = ctk.CTkScrollableFrame(notes_frame, width=800, height=300)
+        self.scrollable_frame.pack(pady=5, padx=20, fill="both", expand=True)
 
-        ttk.Button(button_row, text="Save Note", command=self.save_note).grid(
-            row=0, column=0, sticky="ew", padx=(0, 6)
-        )
-        ttk.Button(button_row, text="Clear", command=self.clear_form).grid(
-            row=0, column=1, sticky="ew", padx=(6, 0)
-        )
-
-        list_frame = ttk.LabelFrame(container, text="Saved Notes", padding=16)
-        list_frame.grid(row=1, column=1, sticky="nsew", padx=(8, 0), pady=(16, 0))
-        list_frame.columnconfigure(0, weight=1)
-        list_frame.rowconfigure(0, weight=1)
-
-        self.notes_list = tk.Listbox(list_frame, activestyle="none")
-        self.notes_list.grid(row=0, column=0, sticky="nsew")
-        self.notes_list.bind("<<ListboxSelect>>", self.show_selected_note)
-
-        action_row = ttk.Frame(list_frame)
-        action_row.grid(row=1, column=0, sticky="ew", pady=(12, 0))
-        action_row.columnconfigure(0, weight=1)
-        action_row.columnconfigure(1, weight=1)
-
-        ttk.Button(
-            action_row, text="Refresh", command=self.refresh_notes
-        ).grid(row=0, column=0, sticky="ew", padx=(0, 6))
-        ttk.Button(
-            action_row, text="Delete Selected", command=self.delete_selected_note
-        ).grid(row=0, column=1, sticky="ew", padx=(6, 0))
-
-        self.status_label = ttk.Label(
-            container,
-            text="Ready",
-            anchor="w",
-        )
-        self.status_label.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(12, 0))
-
-        self.note_rows: list[tuple[int, str, str]] = []
-
-    def save_note(self) -> None:
-        title = self.title_var.get().strip()
-        details = self.details_text.get("1.0", "end").strip()
+    def add_note(self):
+        title = self.title_entry.get().strip()
+        details = self.details_textbox.get("1.0", "end-1c").strip()
 
         if not title or not details:
-            messagebox.showwarning("Missing data", "Please enter both a title and details.")
+            messagebox.showwarning("Input Error", "Please enter both title and details!")
             return
 
-        self.database.add_note(title, details)
-        self.clear_form()
-        self.refresh_notes()
-        self.status_label.config(text="Note saved to SQLite database.")
+        if self.database.add_note(title, details):
+            messagebox.showinfo("Success", "Note added successfully!")
+            self.title_entry.delete(0, "end")
+            self.details_textbox.delete("1.0", "end")
+            self.refresh_notes()
+            self.status_label.configure(text="Note added successfully!")
 
-    def clear_form(self) -> None:
-        self.title_var.set("")
-        self.details_text.delete("1.0", "end")
-        self.title_entry.focus_set()
+    def refresh_notes(self):
+        # Clear existing notes
+        for widget in self.scrollable_frame.winfo_children():
+            widget.destroy()
 
-    def refresh_notes(self) -> None:
-        self.note_rows = self.database.fetch_notes()
-        self.notes_list.delete(0, "end")
+        notes = self.database.fetch_notes()
 
-        for note_id, title, _details in self.note_rows:
-            self.notes_list.insert("end", f"{note_id}: {title}")
-
-        if not self.note_rows:
-            self.status_label.config(text="No notes yet. Add your first one.")
-
-    def get_selected_note(self) -> tuple[int, str, str] | None:
-        selection = self.notes_list.curselection()
-        if not selection:
-            return None
-        return self.note_rows[selection[0]]
-
-    def show_selected_note(self, _event=None) -> None:
-        note = self.get_selected_note()
-        if note is None:
+        if not notes:
+            no_notes_label = ctk.CTkLabel(
+                self.scrollable_frame,
+                text="No notes yet. Add your first note above!",
+                font=("Arial", 12, "italic")
+            )
+            no_notes_label.pack(pady=20)
             return
 
-        _note_id, title, details = note
-        self.status_label.config(text=f"Selected: {title}")
-        messagebox.showinfo(title, details)
+        for note_id, title, details in notes:
+            self.create_note_widget(note_id, title, details)
 
-    def delete_selected_note(self) -> None:
-        note = self.get_selected_note()
-        if note is None:
-            messagebox.showinfo("No selection", "Select a note to delete.")
-            return
+        self.status_label.configure(text=f"Loaded {len(notes)} notes")
 
-        note_id, title, _details = note
-        self.database.delete_note(note_id)
-        self.refresh_notes()
-        self.status_label.config(text=f"Deleted: {title}")
+    def create_note_widget(self, note_id, title, details):
+        # Note frame
+        note_frame = ctk.CTkFrame(self.scrollable_frame)
+        note_frame.pack(pady=5, padx=10, fill="x")
 
-    def on_close(self) -> None:
-        self.database.close()
-        self.root.destroy()
+        # Title
+        title_label = ctk.CTkLabel(
+            note_frame,
+            text=f"📝 {title}",
+            font=("Arial", 14, "bold"),
+            anchor="w"
+        )
+        title_label.pack(pady=5, padx=10, anchor="w")
 
-    def run(self) -> None:
+        # Details (truncated for display)
+        display_details = details[:100] + "..." if len(details) > 100 else details
+        details_label = ctk.CTkLabel(
+            note_frame,
+            text=display_details,
+            font=("Arial", 11),
+            anchor="w",
+            wraplength=700
+        )
+        details_label.pack(pady=2, padx=10, anchor="w")
+
+        # Delete button
+        delete_button = ctk.CTkButton(
+            note_frame,
+            text="Delete",
+            command=lambda: self.delete_note(note_id),
+            width=80,
+            height=25,
+            fg_color="red",
+            hover_color="darkred"
+        )
+        delete_button.pack(pady=5, padx=10, anchor="e")
+
+    def delete_note(self, note_id):
+        if messagebox.askyesno("Confirm Delete", "Are you sure you want to delete this note?"):
+            if self.database.delete_note(note_id):
+                messagebox.showinfo("Success", "Note deleted successfully!")
+                self.refresh_notes()
+                self.status_label.configure(text="Note deleted successfully!")
+
+    def run(self):
         self.root.mainloop()
+
+    def __del__(self):
+        if hasattr(self, 'database'):
+            self.database.close()
 
 
 if __name__ == "__main__":
-    BroApp().run()
+    app = BroApp()
+    app.run()

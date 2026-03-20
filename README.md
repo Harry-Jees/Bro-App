@@ -1,25 +1,57 @@
 # bro-app
 
-A plain desktop starter app built with Python, Tkinter, and SQLite.
+A modern desktop application built with Python, CustomTkinter, and MySQL.
 
 ## What is included
 
-- `bro_app.py`: the Tkinter desktop app
-- `bro_app.db`: created automatically on first run
-- `requirements.txt`: empty because this version uses only Python standard library modules
+- `bro_app.py`: the CustomTkinter desktop app with modern UI
+- MySQL database integration (auto-creates `bro_app_db` database)
+- Modern dark/light theme support
+- Scrollable notes interface
 
 ## Features
 
-- Plain `tkinter` UI
-- Built-in `sqlite3` database
-- Add, view, refresh, and delete notes
+- Modern `CustomTkinter` UI with dark theme
+- MySQL database backend
+- Add, view, and delete notes
+- Responsive design with scrollable interface
+- Professional styling and animations
+
+## Prerequisites
+
+- Python 3.11+
+- MySQL Server running on localhost
+- MySQL user: `root` (password: empty by default)
+
+## Installation
+
+1. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. Ensure MySQL Server is running on localhost
+
+3. Update database credentials in `bro_app.py` if needed:
+   ```python
+   self.connection = mysql.connector.connect(
+       host="localhost",
+       user="your_username",
+       password="your_password",
+       database="bro_app_db"
+   )
+   ```
 
 ## Run
 
-Use a working Python installation:
-
-```powershell
+```bash
 python bro_app.py
 ```
 
-If `python` points to the Windows Store alias on your machine, run it with the full Python path instead.
+The app will automatically create the database and tables on first run.
+
+## Dependencies
+
+- `customtkinter==5.2.2` - Modern UI library
+- `mysql-connector-python==8.2.0` - MySQL driver
+- `PyMySQL==1.1.0` - Alternative MySQL driver
