@@ -1,19 +1,16 @@
 # bro-app
 
-A modern desktop application built with Python, CustomTkinter, and MySQL.
+A simple Hello World desktop application built with Python and CustomTkinter.
 
 ## What is included
 
-- `bro_app.py`: the CustomTkinter desktop app with modern UI
-- MySQL database integration (auto-creates `bro_app_db` database)
-- Modern dark/light theme support
-- Scrollable notes interface with database persistence
+- `bro_app.py`: A simple CustomTkinter app with Hello World interface
+- Modern dark theme UI
+- Interactive button with status updates
 
 ## Prerequisites
 
-- Python 3.11+
-- MySQL Server running on localhost
-- MySQL user: `root` (password: empty by default)
+- Python 3.7+
 
 ## Quick Setup
 
@@ -22,82 +19,26 @@ A modern desktop application built with Python, CustomTkinter, and MySQL.
 pip install -r requirements.txt
 ```
 
-### 2. Start MySQL Server
-**Windows:**
-- Open Services (`services.msc`)
-- Find "MySQL" service
-- Right-click → Start
-
-**Or from Command Prompt (Admin):**
-```cmd
-net start mysql
-```
-
-### 3. Run the App
+### 2. Run the App
 ```bash
 python bro_app.py
 ```
 
-## Database Setup
-
-The app will automatically:
-- ✅ Connect to MySQL on `localhost`
-- ✅ Create database `bro_app_db` if it doesn't exist
-- ✅ Create `notes` table with proper schema
-- ✅ Handle connection errors gracefully
-
 ## Features
 
 - Modern `CustomTkinter` UI with dark theme
-- MySQL database backend with automatic setup
-- Add, view, and delete notes
-- Responsive design with scrollable interface
-- Database connection status indicator
-- Retry connection functionality
-- Error handling for database operations
-
-## Troubleshooting
-
-### App Shows "Database Disconnected"
-1. **Start MySQL Server** (see setup steps above)
-2. **Click "Retry Connection"** button in the app
-3. **Check MySQL credentials** in the code if needed
-
-### MySQL Connection Errors
-- Ensure MySQL service is running
-- Check if port 3306 is not blocked
-- Verify `root` user exists with no password (default)
-
-### Import Errors
-```bash
-pip install customtkinter mysql-connector-python
-```
+- Simple Hello World interface
+- Interactive button that updates status
+- Clean and minimal design
 
 ## Dependencies
 
 - `customtkinter==5.2.2` - Modern UI library
-- `mysql-connector-python==8.2.0` - MySQL driver
-- `PyMySQL==1.1.0` - Alternative MySQL driver
-
-## Database Schema
-
-```sql
-CREATE DATABASE bro_app_db;
-
-USE bro_app_db;
-
-CREATE TABLE notes (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(255) NOT NULL,
-    details TEXT NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-```
 
 ## Development
 
-- Modify database credentials in `MySQLDatabase.connect()`
-- Customize UI colors in `ctk.set_default_color_theme()`
+- Customize appearance in `ctk.set_appearance_mode()` and `ctk.set_default_color_theme()`
+- Modify button behavior in the `say_hello()` method
 - Add new features by extending the `BroApp` class
 
 The app will automatically create the database and tables on first run.

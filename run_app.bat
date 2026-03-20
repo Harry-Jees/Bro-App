@@ -1,4 +1,4 @@
-@echo off
+j@echo off
 echo ========================================
 echo    Bro App - Setup and Launch Script
 echo ========================================
