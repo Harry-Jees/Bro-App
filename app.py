@@ -14,4 +14,5 @@ label = ctk.CTkLabel(root, text="hi", font=("Arial", 48, "bold"))
 label.pack(pady=50)
 
 # Start the app
+
 root.mainloop()
