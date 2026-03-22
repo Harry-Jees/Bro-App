@@ -1,4 +1,6 @@
-# bro-app
+# Bro-App
+
+The perfect bro for all your needs.
 
 A simple Python app with CustomTkinter that displays "hi".
 
@@ -30,11 +32,6 @@ python app.py
 - Displays "hi" in large text
 - Dark theme
 - Minimal code for learning purposes
-
-## Dependencies
-
-- `customtkinter==5.2.2` - Modern UI library
-- Add new features by extending the `BroApp` class
 
 The app will automatically create the database and tables on first run.
 
