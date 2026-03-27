@@ -1,6 +1,6 @@
-from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QFont
-from PyQt6.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QVBoxLayout, QWidget
+from PyQt5.QtCore import Qt
+from PyQt5.QtGui import QFont
+from PyQt5.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from UI.components import BlobPage, RippleButton, build_corner_logo, title_font
 
@@ -18,16 +18,16 @@ class DashboardPage(BlobPage):
         outer_layout.setSpacing(14)
 
         top_row = QHBoxLayout()
-        top_row.addWidget(build_corner_logo(), alignment=Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
+        top_row.addWidget(build_corner_logo(), alignment=Qt.AlignLeft | Qt.AlignTop)
         top_row.addSpacing(12)
         role_badge = QLabel(f"{self.role_name} Space")
         role_badge.setProperty("eyebrow", True)
-        top_row.addWidget(role_badge, alignment=Qt.AlignmentFlag.AlignLeft)
+        top_row.addWidget(role_badge, alignment=Qt.AlignLeft)
         top_row.addStretch()
 
         logout_button = RippleButton("Back to Login", ripple_color="#60A5FA")
         logout_button.setProperty("variant", "secondary")
-        logout_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        logout_button.setCursor(Qt.PointingHandCursor)
         logout_button.setMinimumHeight(44)
         logout_button.clicked.connect(self.on_logout)
         top_row.addWidget(logout_button)
@@ -42,19 +42,19 @@ class DashboardPage(BlobPage):
 
         title = QLabel(f"Hello {self.role_name}")
         title.setFont(title_font(36))
-        title.setAlignment(Qt.AlignmentFlag.AlignLeft)
+        title.setAlignment(Qt.AlignLeft)
         title.setStyleSheet("color: #0F172A;")
         card_layout.addWidget(title)
 
         subtitle = QLabel(f"This is the {self.role_name.lower()} dashboard.")
         subtitle.setFont(QFont("Segoe UI", 14, QFont.Weight.Medium))
-        subtitle.setAlignment(Qt.AlignmentFlag.AlignLeft)
+        subtitle.setAlignment(Qt.AlignLeft)
         subtitle.setProperty("muted", True)
         card_layout.addWidget(subtitle)
 
         hint = QLabel("The main routing is ready, so this screen now gives you a cleaner starting point for the next dashboard build.")
         hint.setFont(QFont("Segoe UI", 12))
-        hint.setAlignment(Qt.AlignmentFlag.AlignLeft)
+        hint.setAlignment(Qt.AlignLeft)
         hint.setProperty("muted", True)
         hint.setWordWrap(True)
         card_layout.addWidget(hint)
@@ -126,6 +126,6 @@ class DashboardPage(BlobPage):
         card_layout.addLayout(grid)
 
         card.setLayout(card_layout)
-        outer_layout.addWidget(card, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+        outer_layout.addWidget(card, alignment=Qt.AlignHCenter | Qt.AlignTop)
         outer_layout.addStretch()
         self.setLayout(outer_layout)

@@ -1,6 +1,6 @@
-from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QFont
-from PyQt6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QSizePolicy, QVBoxLayout, QWidget
+from PyQt5.QtCore import Qt
+from PyQt5.QtGui import QFont
+from PyQt5.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QSizePolicy, QVBoxLayout, QWidget
 
 from UI.components import BlobPage, RippleButton, build_corner_logo, title_font
 
@@ -16,16 +16,19 @@ class CreateAccountPage(BlobPage):
         outer_layout = QVBoxLayout()
         outer_layout.setContentsMargins(72, 8, 72, 20)
         outer_layout.setSpacing(6)
-        outer_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+        outer_layout.setAlignment(Qt.AlignTop)
 
         top_row = QHBoxLayout()
-        top_row.addWidget(build_corner_logo(), alignment=Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
+        top_row.addWidget(
+            build_corner_logo(),
+            alignment=Qt.AlignLeft | Qt.AlignTop,
+        )
         top_row.addSpacing(12)
         top_row.addStretch()
 
         back_button = RippleButton("Back to Login", ripple_color="#60A5FA")
         back_button.setProperty("variant", "secondary")
-        back_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        back_button.setCursor(Qt.PointingHandCursor)
         back_button.setMinimumHeight(44)
         back_button.clicked.connect(self.on_back)
         top_row.addWidget(back_button)
@@ -35,7 +38,7 @@ class CreateAccountPage(BlobPage):
         card.setObjectName("glassCard")
         card.setMaximumWidth(660)
         card.setMinimumWidth(540)
-        card.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+        card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Minimum)
         card_layout = QVBoxLayout()
         card_layout.setContentsMargins(48, 34, 48, 34)
         card_layout.setSpacing(8)
@@ -86,7 +89,7 @@ class CreateAccountPage(BlobPage):
         for button, role in ((self.bro_button, "Bro"), (self.buddy_button, "Buddy")):
             button.setProperty("variant", "choice")
             button.setProperty("selected", "true" if role == self.selected_account_type else "false")
-            button.setCursor(Qt.CursorShape.PointingHandCursor)
+            button.setCursor(Qt.PointingHandCursor)
             button.setMinimumHeight(44)
             button.setMinimumWidth(0)
             button.clicked.connect(lambda checked=False, selected=role: self.select_account_type(selected))
@@ -97,14 +100,14 @@ class CreateAccountPage(BlobPage):
         card_layout.addSpacing(6)
 
         create_button = RippleButton("Create Account", ripple_color="#93C5FD")
-        create_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        create_button.setCursor(Qt.PointingHandCursor)
         create_button.setMinimumHeight(48)
         create_button.setFont(QFont("Segoe UI", 13, QFont.Weight.DemiBold))
         create_button.clicked.connect(self.handle_create_account)
         card_layout.addWidget(create_button)
 
         card.setLayout(card_layout)
-        outer_layout.addWidget(card, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+        outer_layout.addWidget(card, alignment=Qt.AlignHCenter | Qt.AlignTop)
         outer_layout.addStretch()
         self.setLayout(outer_layout)
 
@@ -126,7 +129,7 @@ class CreateAccountPage(BlobPage):
         field = QLineEdit()
         field.setFont(QFont("Segoe UI", 14))
         field.setMinimumHeight(48)
-        field.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        field.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         field.setPlaceholderText(placeholder)
         group_layout.addWidget(field)
 

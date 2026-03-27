@@ -1,6 +1,3 @@
-from PyQt6.QtGui import QFont
-from PyQt6.QtWidgets import QLabel, QWidget, QVBoxLayout
-
 from UI.page_template import PageTemplate
 
 

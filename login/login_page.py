@@ -1,6 +1,6 @@
-from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QFont, QPixmap
-from PyQt6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QSizePolicy, QVBoxLayout, QWidget
+from PyQt5.QtCore import Qt
+from PyQt5.QtGui import QFont, QPixmap
+from PyQt5.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QSizePolicy, QVBoxLayout, QWidget
 
 from UI.components import BlobPage, LARGE_LOGO, RippleButton, build_corner_logo, rounded_pixmap, title_font
 
@@ -26,7 +26,10 @@ class LoginPage(BlobPage):
 
         top_row = QHBoxLayout()
         top_row.setContentsMargins(0, 0, 0, 0)
-        top_row.addWidget(build_corner_logo(), alignment=Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
+        top_row.addWidget(
+            build_corner_logo(),
+            alignment=Qt.AlignLeft | Qt.AlignTop,
+        )
         top_row.addStretch()
         page_layout.addLayout(top_row)
 
@@ -36,11 +39,11 @@ class LoginPage(BlobPage):
 
         left_panel = QWidget()
         left_panel.setObjectName("artCard")
-        left_panel.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        left_panel.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         left_layout = QVBoxLayout()
         left_layout.setContentsMargins(32, 30, 32, 30)
         left_layout.setSpacing(10)
-        left_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+        left_layout.setAlignment(Qt.AlignTop)
 
         welcome_title = QLabel("Welcome to Bro App")
         welcome_title.setFont(title_font(32))
@@ -56,7 +59,7 @@ class LoginPage(BlobPage):
         left_layout.addStretch()
 
         art_label = QLabel()
-        art_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        art_label.setAlignment(Qt.AlignCenter)
         art_label.setScaledContents(False)
         art_label.setMinimumSize(320, 320)
         art_label.setStyleSheet(
@@ -69,13 +72,13 @@ class LoginPage(BlobPage):
         if not self.background_pixmap.isNull():
             art_label.setPixmap(rounded_pixmap(self.background_pixmap, 500, 500, 34))
 
-        left_layout.addWidget(art_label, alignment=Qt.AlignmentFlag.AlignCenter)
+        left_layout.addWidget(art_label, alignment=Qt.AlignCenter)
         left_layout.addStretch()
         left_panel.setLayout(left_layout)
 
         right_panel = QWidget()
         right_panel.setObjectName("glassCard")
-        right_panel.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
+        right_panel.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Expanding)
         right_layout = QVBoxLayout()
         right_layout.setContentsMargins(34, 32, 34, 32)
         right_layout.setSpacing(10)
@@ -123,7 +126,7 @@ class LoginPage(BlobPage):
         self.password_input.setFont(QFont("Segoe UI", 14))
         self.password_input.setMinimumHeight(48)
         self.password_input.setPlaceholderText("Enter password")
-        self.password_input.setEchoMode(QLineEdit.EchoMode.Password)
+        self.password_input.setEchoMode(QLineEdit.Password)
         self.password_input.returnPressed.connect(self.handle_login)
         form_fields_layout.addWidget(self.password_input)
 
@@ -137,7 +140,7 @@ class LoginPage(BlobPage):
 
         self.login_button = RippleButton("Login", ripple_color="#93C5FD")
         self.login_button.setFont(QFont("Segoe UI", 13, QFont.Weight.DemiBold))
-        self.login_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.login_button.setCursor(Qt.PointingHandCursor)
         self.login_button.setMinimumHeight(48)
         self.login_button.clicked.connect(self.handle_login)
         actions_layout.addWidget(self.login_button)
@@ -145,7 +148,7 @@ class LoginPage(BlobPage):
         create_account_button = RippleButton("Create New Account", ripple_color="#60A5FA")
         create_account_button.setProperty("variant", "secondary")
         create_account_button.setFont(QFont("Segoe UI", 12, QFont.Weight.DemiBold))
-        create_account_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        create_account_button.setCursor(Qt.PointingHandCursor)
         create_account_button.setMinimumHeight(46)
         create_account_button.clicked.connect(self.open_create_account_page)
         actions_layout.addWidget(create_account_button)
@@ -157,7 +160,7 @@ class LoginPage(BlobPage):
         right_panel.setMinimumWidth(320)
 
         outer_layout.addWidget(left_panel, 7)
-        outer_layout.addWidget(right_panel, 5, alignment=Qt.AlignmentFlag.AlignVCenter)
+        outer_layout.addWidget(right_panel, 5, alignment=Qt.AlignVCenter)
         page_layout.addLayout(outer_layout)
         self.setLayout(page_layout)
 

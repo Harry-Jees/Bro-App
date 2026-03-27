@@ -1,6 +1,6 @@
-from PyQt6.QtCore import QEasingCurve, QPropertyAnimation, QTimer, Qt
-from PyQt6.QtGui import QFont, QPixmap
-from PyQt6.QtWidgets import QGraphicsOpacityEffect, QLabel, QVBoxLayout
+from PyQt5.QtCore import QEasingCurve, QPropertyAnimation, QTimer, Qt
+from PyQt5.QtGui import QFont, QPixmap
+from PyQt5.QtWidgets import QGraphicsOpacityEffect, QLabel, QVBoxLayout
 
 from UI.components import BlobPage, SMALL_LOGO, rounded_pixmap, title_font
 
@@ -21,10 +21,10 @@ class WelcomePage(BlobPage):
         layout = QVBoxLayout()
         layout.setContentsMargins(40, 40, 40, 40)
         layout.setSpacing(18)
-        layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        layout.setAlignment(Qt.AlignCenter)
 
         logo_label = QLabel()
-        logo_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        logo_label.setAlignment(Qt.AlignCenter)
         logo_label.setStyleSheet(
             "background-color: rgba(255, 255, 255, 0.78);"
             "border: 1px solid rgba(255, 255, 255, 0.88);"
@@ -33,17 +33,17 @@ class WelcomePage(BlobPage):
         )
         if not self.logo_pixmap.isNull():
             logo_label.setPixmap(rounded_pixmap(self.logo_pixmap, 150, 150, 46))
-        layout.addWidget(logo_label, alignment=Qt.AlignmentFlag.AlignCenter)
+        layout.addWidget(logo_label, alignment=Qt.AlignCenter)
 
         title = QLabel("Bro App")
         title.setFont(title_font(34))
-        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        title.setAlignment(Qt.AlignCenter)
         title.setStyleSheet("color: #0F172A;")
         layout.addWidget(title)
 
         subtitle = QLabel("Loading your space...")
         subtitle.setFont(QFont("Segoe UI", 13, QFont.Weight.Medium))
-        subtitle.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        subtitle.setAlignment(Qt.AlignCenter)
         subtitle.setProperty("muted", True)
         layout.addWidget(subtitle)
 
@@ -60,6 +60,6 @@ class WelcomePage(BlobPage):
         self.fade_animation.setDuration(800)
         self.fade_animation.setStartValue(1.0)
         self.fade_animation.setEndValue(0.0)
-        self.fade_animation.setEasingCurve(QEasingCurve.Type.InOutQuad)
+        self.fade_animation.setEasingCurve(QEasingCurve.InOutQuad)
         self.fade_animation.finished.connect(self.on_finished)
         self.fade_animation.start()

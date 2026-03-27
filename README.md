@@ -1,42 +1,37 @@
 # Bro-App
 
-The perfect bro for all your needs.
-
-A simple Python app with CustomTkinter that displays "hi".
+PyQt5 multi-page demo with a welcome screen, login, and role-specific dashboards for "Bro", "Buddy", and "Dude".
 
 ## What is included
 
-- `app.py`: A simple CustomTkinter app that displays "hi"
-- Modern dark theme UI
-- Minimal, clean design
+- `app.py`: Launches the stacked-window flow (welcome → login → dashboards).
+- `UI/`: Shared components, styles, and layout helpers.
+- `login/`: Welcome, login, and create-account pages.
+- `Bro/`, `Buddy/`, `Dude/`: Simple dashboards for each role.
+- `standalone_page_example.py`: Example of reusing the shared page template outside the main flow.
 
 ## Prerequisites
 
-- Python 3.7+
+- Python 3.10+ (tested with Python 3.12)
 
 ## Quick Setup
 
-### 1. Install Dependencies
+### 1. Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Run the App
+### 2. Run the app
 ```bash
 python app.py
 ```
 
 ## Features
 
-- Simple CustomTkinter window
-- Displays "hi" in large text
-- Dark theme
-- Minimal code for learning purposes
+- Pure PyQt5 UI (no CustomTkinter dependency).
+- Shared styling for cards, buttons, and layouts.
+- Animated welcome splash, login with test users, and placeholder dashboards.
 
-The app will automatically create the database and tables on first run.
+## Notes on virtual environments
 
-## Dependencies
-
-- `customtkinter==5.2.2` - Modern UI library
-- `mysql-connector-python==8.2.0` - MySQL driver
-- `PyMySQL==1.1.0` - Alternative MySQL driver
+A checked-in virtual environment is not required; use your preferred environment tool (e.g., `python -m venv .venv`) and keep it out of version control.

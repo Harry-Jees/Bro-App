@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from PyQt6.QtCore import QEasingCurve, QPointF, QRectF, Qt, QVariantAnimation
-from PyQt6.QtGui import QColor, QFont, QLinearGradient, QPainter, QPainterPath, QPen, QPixmap
-from PyQt6.QtWidgets import QLabel, QPushButton, QWidget
+from PyQt5.QtCore import QEasingCurve, QPointF, QRectF, Qt, QVariantAnimation
+from PyQt5.QtGui import QColor, QFont, QLinearGradient, QPainter, QPainterPath, QPixmap
+from PyQt5.QtWidgets import QLabel, QPushButton, QWidget
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SMALL_LOGO = ROOT_DIR / "Assets" / "images" / "image.png"
@@ -22,14 +22,14 @@ def rounded_pixmap(source: QPixmap, width: int, height: int, radius: int) -> QPi
     scaled = source.scaled(
         width,
         height,
-        Qt.AspectRatioMode.KeepAspectRatioByExpanding,
-        Qt.TransformationMode.SmoothTransformation,
+        Qt.KeepAspectRatioByExpanding,
+        Qt.SmoothTransformation,
     )
     rounded = QPixmap(width, height)
-    rounded.fill(Qt.GlobalColor.transparent)
+    rounded.fill(Qt.transparent)
 
     painter = QPainter(rounded)
-    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    painter.setRenderHint(QPainter.Antialiasing)
     path = QPainterPath()
     path.addRoundedRect(0, 0, width, height, radius, radius)
     painter.setClipPath(path)
@@ -44,11 +44,11 @@ class BlobPage(QWidget):
     def __init__(self, theme="default", parent=None):
         super().__init__(parent)
         self.theme = theme
-        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        self.setAttribute(Qt.WA_StyledBackground, True)
 
     def paintEvent(self, event):
         painter = QPainter(self)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setRenderHint(QPainter.Antialiasing)
         rect = QRectF(self.rect())
 
         gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
@@ -56,7 +56,7 @@ class BlobPage(QWidget):
         gradient.setColorAt(0.5, QColor("#F4F7FD"))
         gradient.setColorAt(1.0, QColor("#FFFFFF"))
         painter.fillRect(rect, gradient)
-        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setPen(Qt.NoPen)
 
         wave_color = QColor("#0F62FE")
         wave_highlight = QColor("#3C86FF")
@@ -164,8 +164,8 @@ class RippleButton(QPushButton):
         self.ripples = []
 
     def mousePressEvent(self, event):
-        if event.button() == Qt.MouseButton.LeftButton:
-            self.start_ripple(event.position())
+        if event.button() == Qt.LeftButton:
+            self.start_ripple(event.pos())
         super().mousePressEvent(event)
 
     def start_ripple(self, position):
@@ -177,7 +177,7 @@ class RippleButton(QPushButton):
         animation.setDuration(420)
         animation.setStartValue(0.0)
         animation.setEndValue(max_radius)
-        animation.setEasingCurve(QEasingCurve.Type.OutCubic)
+        animation.setEasingCurve(QEasingCurve.OutCubic)
 
         def update_ripple(value):
             ripple["radius"] = float(value)
@@ -202,11 +202,11 @@ class RippleButton(QPushButton):
             return
 
         painter = QPainter(self)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setRenderHint(QPainter.Antialiasing)
         clip = QPainterPath()
         clip.addRoundedRect(QRectF(self.rect()), 18, 18)
         painter.setClipPath(clip)
-        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setPen(Qt.NoPen)
 
         for ripple in self.ripples:
             color = QColor(self.ripple_color)
@@ -241,5 +241,5 @@ def build_corner_logo(size: int = 64, parent=None) -> QLabel:
     if not pixmap.isNull():
         inner_size = max(32, size - 14)
         logo_label.setPixmap(rounded_pixmap(pixmap, inner_size, inner_size, inner_size // 2))
-        logo_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        logo_label.setAlignment(Qt.AlignCenter)
     return logo_label

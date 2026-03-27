@@ -1,6 +1,6 @@
-from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QFont
-from PyQt6.QtWidgets import QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
+from PyQt5.QtCore import Qt
+from PyQt5.QtGui import QFont
+from PyQt5.QtWidgets import QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
 from UI.components import BlobPage, build_corner_logo, title_font
 
@@ -35,7 +35,7 @@ class PageTemplate(BlobPage):
         if self.show_logo:
             top_row.addWidget(
                 build_corner_logo(),
-                alignment=Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop,
+                alignment=Qt.AlignLeft | Qt.AlignTop,
             )
         top_row.addStretch()
         self.outer_layout.addLayout(top_row)
@@ -43,7 +43,7 @@ class PageTemplate(BlobPage):
         card = QWidget()
         card.setObjectName("glassCard")
         card.setMaximumWidth(1360)
-        card.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
 
         self.card_layout = QVBoxLayout()
         self.card_layout.setContentsMargins(46, 40, 46, 40)
@@ -66,7 +66,7 @@ class PageTemplate(BlobPage):
         self.card_layout.addLayout(self.body_layout)
 
         card.setLayout(self.card_layout)
-        self.outer_layout.addWidget(card, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+        self.outer_layout.addWidget(card, alignment=Qt.AlignHCenter | Qt.AlignTop)
         self.outer_layout.addStretch()
         self.setLayout(self.outer_layout)
 
