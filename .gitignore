@@ -1,7 +1,8 @@
 __pycache__/
 *.pyc
-*.pyo
+database/db_config.py
 *.db
-.vscode/
+.env
+.venv
 venv/
-.venv/
+*.log

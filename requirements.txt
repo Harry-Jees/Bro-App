@@ -1,1 +1,4 @@
-PyQt5
+customtkinter
+mysql-connector-python
+Pillow
+bcrypt
