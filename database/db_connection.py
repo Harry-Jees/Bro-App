@@ -1,5 +1,5 @@
 import mysql.connector
-from database.db_config import DB_HOST, DB_USER, DB_PASSWORD, DB_NAME
+from database.db_config import DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
 
 def get_connection():
     """
@@ -8,6 +8,7 @@ def get_connection():
     try:
         conn = mysql.connector.connect(
             host=DB_HOST,
+            port=DB_PORT,
             user=DB_USER,
             password=DB_PASSWORD,
             database=DB_NAME
@@ -16,6 +17,15 @@ def get_connection():
     except mysql.connector.Error as err:
         print(f"Error: {err}")
         return None
+
+def close_connection(conn, cursor=None):
+    """
+    Safely closes the connection and cursor.
+    """
+    if cursor:
+        cursor.close()
+    if conn and conn.is_connected():
+        conn.close()
 
 def execute_query(query, params=None, commit=False):
     """

@@ -120,3 +120,16 @@ CREATE TABLE IF NOT EXISTS friends (
     FOREIGN KEY (user_id) REFERENCES users(user_id),
     FOREIGN KEY (friend_id) REFERENCES users(user_id)
 );
+
+-- 11. pooling
+CREATE TABLE IF NOT EXISTS pooling (
+    pool_id INT AUTO_INCREMENT PRIMARY KEY,
+    city ENUM('city_a','city_b','city_c'),
+    created_by INT NOT NULL,
+    route_from VARCHAR(150),
+    route_to VARCHAR(150),
+    scheduled_at DATETIME,
+    status ENUM('open','full','completed') DEFAULT 'open',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (created_by) REFERENCES users(user_id)
+);

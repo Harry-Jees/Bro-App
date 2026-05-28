@@ -1,7 +1,7 @@
 import customtkinter as ctk
 from design.templates.theme import ROLE_COLOURS
 
-class CustomInput(ctk.CTkEntry):
+class BroInput(ctk.CTkEntry):
     def __init__(self, master, placeholder="", role="buddy", is_password=False, **kwargs):
         """
         Custom styled input field for BroApp.
@@ -22,6 +22,14 @@ class CustomInput(ctk.CTkEntry):
             font=("Segoe UI", 13),
             **kwargs
         )
+        
+        # Bind focus events to change border color
         self.role_color = role_color
-        # Note: CTkEntry doesn't have a direct 'focus_color' property in all versions, 
-        # but we can bind focus events if needed.
+        self.bind("<FocusIn>", self._on_focus_in)
+        self.bind("<FocusOut>", self._on_focus_out)
+
+    def _on_focus_in(self, event):
+        self.configure(border_color=self.role_color)
+
+    def _on_focus_out(self, event):
+        self.configure(border_color="#CCCCCC")
