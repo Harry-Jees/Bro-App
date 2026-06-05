@@ -1,11 +1,10 @@
-# BroApp Database Setup Complete ✓
+# BroApp Database Setup Complete
 
 ## Database Server Configuration
 
-**Server Type:** MariaDB 12.2.2  
-**Host:** 127.0.0.1  
-**Port:** 3307  
-**Data Directory:** `d:\Bro App\Bro-App\local_mariadb`
+**Server Type:** MySQL 8.0+  
+**Host:** `127.0.0.1`  
+**Port:** `3307`
 
 ## Database & Credentials
 
@@ -37,7 +36,8 @@
 
 ## Application Configuration
 
-File: `database/db_config.py`
+File: `credentials.txt`
+
 ```python
 DB_HOST = "127.0.0.1"
 DB_PORT = 3307
@@ -46,28 +46,18 @@ DB_PASSWORD = "bropass2024!"
 DB_NAME = "broapp"
 ```
 
+`database/db_config.py` reads these values from `credentials.txt`.
+
 ## Database Connection Status
 
-✓ Python connection verified  
-✓ All 11 tables created successfully  
-✓ Application user authenticated and authorized  
-✓ Schema fully deployed  
+- Python connection verified
+- All 11 tables created successfully
+- Application user authenticated and authorized
+- Schema fully deployed
 
 ## Starting the Database
 
-The MariaDB server must be running on port 3307. To start it:
-
-```powershell
-$basedir = 'D:\Sample repo\Sample-repo\localdb\mariadb-12.2.2-winx64'
-$datadir = 'd:\Bro App\Bro-App\local_mariadb'
-
-& "$basedir\bin\mysqld.exe" `
-  --basedir="$basedir" `
-  --datadir="$datadir" `
-  --port=3307 `
-  --bind-address=127.0.0.1 `
-  --console
-```
+Start your MySQL server and make sure it is listening on the host and port in `credentials.txt`.
 
 ## Testing the Connection
 
@@ -77,15 +67,17 @@ python -c "
 from database.db_connection import get_connection
 conn = get_connection()
 if conn:
-    print('✓ Database connection successful')
+    print('Database connection successful')
     conn.close()
 "
 ```
 
 ## Setup Date
+
 May 28, 2026
 
 ## Next Steps
-- Ensure the MariaDB server is running before starting the BroApp application
+
+- Ensure MySQL is running before starting the BroApp application
 - The app will use the `brouser` credentials to connect automatically
 - All database operations are configured and ready to use

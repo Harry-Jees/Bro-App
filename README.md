@@ -1,6 +1,6 @@
 # BroApp
 
-BroApp is a standalone Windows desktop application built with Python, CustomTkinter, and local MySQL.  
+BroApp is a standalone Windows desktop application built with Python, CustomTkinter, and MySQL.  
 It connects:
 - Buddies (task requesters),
 - Bros (task helpers),
@@ -12,7 +12,7 @@ No in-app payments are used; payment happens offline.
 
 - Python 3.12+ (currently compatible with 3.11 as well)
 - CustomTkinter
-- MySQL 8.0+ (local instance)
+- MySQL 8.0+ (local or remote server)
 - mysql-connector-python
 - Pillow
 - bcrypt
@@ -22,10 +22,11 @@ No in-app payments are used; payment happens offline.
 1. Install Python and MySQL locally.
 2. Install dependencies:
    - `pip install -r requirements.txt`
-3. Create DB config at `database/db_config.py`:
-   - `DB_HOST = "localhost"`
-   - `DB_USER = "root"`
-   - `DB_PASSWORD = "your_password"`
+3. Create `credentials.txt` in the project root:
+   - `DB_HOST = "127.0.0.1"`
+   - `DB_PORT = 3307`
+   - `DB_USER = "brouser"`
+   - `DB_PASSWORD = "bropass2024!"`
    - `DB_NAME = "broapp"`
 4. Run DB schema:
    - `database/schema.sql`
