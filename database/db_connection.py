@@ -1,22 +1,21 @@
 import mysql.connector
-from database.db_config import DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
+from database.db_config import get_connection_settings
 
-def get_connection():
+
+def get_connection(include_database=True):
     """
     Returns a MySQL connection object using credentials from db_config.py.
     """
     try:
-        conn = mysql.connector.connect(
-            host=DB_HOST,
-            port=DB_PORT,
-            user=DB_USER,
-            password=DB_PASSWORD,
-            database=DB_NAME
-        )
+        conn = mysql.connector.connect(**get_connection_settings(include_database=include_database))
         return conn
     except mysql.connector.Error as err:
         print(f"Error: {err}")
         return None
+
+
+def get_server_connection():
+    return get_connection(include_database=False)
 
 def close_connection(conn, cursor=None):
     """

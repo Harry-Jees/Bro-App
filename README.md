@@ -22,14 +22,13 @@ No in-app payments are used; payment happens offline.
 1. Install Python and MySQL locally.
 2. Install dependencies:
    - `pip install -r requirements.txt`
-3. Create `credentials.txt` in the project root:
-   - `DB_HOST = "127.0.0.1"`
-   - `DB_PORT = 3307`
-   - `DB_USER = "brouser"`
-   - `DB_PASSWORD = "bropass2024!"`
-   - `DB_NAME = "broapp"`
-4. Run DB schema:
-   - `database/schema.sql`
+3. Create `credentials.txt` in the project root with your MySQL values:
+   - `DB_HOST = "localhost"`
+   - `DB_USER = "root"`
+   - `DB_PASSWORD = "student"`
+   - `DB_NAME = "bro_app"`
+4. Create the database and tables:
+   - `python -m database.setup_database --verify`
 5. Start the app:
    - `python main.py`
 

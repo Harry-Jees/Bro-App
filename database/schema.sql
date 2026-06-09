@@ -1,8 +1,8 @@
 -- BroApp MySQL Schema
 -- Run this once to set up the local database
 
-CREATE DATABASE IF NOT EXISTS broapp;
-USE broapp;
+CREATE DATABASE IF NOT EXISTS bro_app;
+USE bro_app;
 
 -- 1. users
 CREATE TABLE IF NOT EXISTS users (

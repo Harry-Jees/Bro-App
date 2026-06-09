@@ -1,24 +1,23 @@
-# BroApp Database Setup Complete
+# BroApp Database Setup
 
 ## Database Server Configuration
 
 **Server Type:** MySQL 8.0+  
-**Host:** `127.0.0.1`  
-**Port:** `3307`
+**Host:** `localhost`  
+**Port:** optional; defaults to `3306` if omitted
 
 ## Database & Credentials
 
-**Database Name:** `broapp`
+**Database Name:** `bro_app`
 
-### Root User (Admin)
-- **User:** `root@localhost`
-- **Password:** `broapp2024!`
-- **Privileges:** All on all databases
+Store your MySQL login in `credentials.txt` or via `BROAPP_*` environment variables:
 
-### Application User
-- **User:** `brouser@127.0.0.1`
-- **Password:** `bropass2024!`
-- **Privileges:** All on `broapp.*`
+```python
+DB_HOST = "localhost"
+DB_USER = "root"
+DB_PASSWORD = "student"
+DB_NAME = "bro_app"
+```
 
 ## Database Tables (11 Total)
 
@@ -36,48 +35,30 @@
 
 ## Application Configuration
 
-File: `credentials.txt`
+`database/db_config.py` reads values from `credentials.txt` first, then from `BROAPP_DB_*` environment variables.
+If you want the project to use a different server, update those values and rerun the bootstrap script below.
 
-```python
-DB_HOST = "127.0.0.1"
-DB_PORT = 3307
-DB_USER = "brouser"
-DB_PASSWORD = "bropass2024!"
-DB_NAME = "broapp"
+## Bootstrap Script
+
+Run the schema loader after the credentials are in place:
+
+```bash
+python -m database.setup_database --verify
 ```
 
-`database/db_config.py` reads these values from `credentials.txt`.
-
-## Database Connection Status
-
-- Python connection verified
-- All 11 tables created successfully
-- Application user authenticated and authorized
-- Schema fully deployed
-
-## Starting the Database
-
-Start your MySQL server and make sure it is listening on the host and port in `credentials.txt`.
+That script:
+- creates the `bro_app` database if needed,
+- runs `database/schema.sql`,
+- verifies that all 11 tables exist.
 
 ## Testing the Connection
 
 ```bash
-cd "d:\Bro App\Bro-App"
-python -c "
-from database.db_connection import get_connection
-conn = get_connection()
-if conn:
-    print('Database connection successful')
-    conn.close()
-"
+python -c "from database.db_connection import get_connection; conn = get_connection(); print('OK' if conn else 'FAIL'); conn and conn.close()"
 ```
-
-## Setup Date
-
-May 28, 2026
 
 ## Next Steps
 
-- Ensure MySQL is running before starting the BroApp application
-- The app will use the `brouser` credentials to connect automatically
-- All database operations are configured and ready to use
+- Add your MySQL username and password to `credentials.txt`
+- Run `python -m database.setup_database --verify`
+- Start the app with `python main.py`
