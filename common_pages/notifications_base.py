@@ -112,13 +112,15 @@ class NotificationsBase(ctk.CTkFrame):
 
     @staticmethod
     def _type_colour(ntype):
+        from design.templates.theme import ROLE_COLOURS
+
         mapping = {
             "task_accepted": "#2E7D32",
             "task_rejected": "#D93025",
-            "task_accomplished": "#1A6FD4",
-            "driver_assigned": "#D4A017",
+            "task_accomplished": ROLE_COLOURS["buddy"],
+            "driver_assigned": ROLE_COLOURS["dude"],
             "driver_rejected": "#D93025",
-            "new_review": "#7B4FD4",
+            "new_review": ROLE_COLOURS["bro"],
             "new_message": "#777777",
         }
         return mapping.get(ntype, "#E0E0E0")

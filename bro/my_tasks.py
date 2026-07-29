@@ -1,5 +1,6 @@
 import customtkinter as ctk
 from design.components.card import BroCard
+from design.components.task_card import task_card
 from design.components.button import BroButton
 from database.queries.task_queries import get_tasks_by_bro, set_bro_paid
 
@@ -8,7 +9,9 @@ class BroMyTasksView(ctk.CTkFrame):
         super().__init__(master, fg_color="transparent")
         self.master_window = master.master
         
-        self.tabs = ctk.CTkTabview(self, segmented_button_selected_color="#7B4FD4")
+        from design.templates.theme import ROLE_COLOURS
+
+        self.tabs = ctk.CTkTabview(self, segmented_button_selected_color=ROLE_COLOURS["bro"])
         self.tabs.pack(fill="both", expand=True, padx=20, pady=20)
         
         self.tabs.add("Active")
@@ -20,24 +23,18 @@ class BroMyTasksView(ctk.CTkFrame):
         user_id = self.master_window.current_user['user_id']
         tasks = get_tasks_by_bro(user_id)
         
-        self._populate_tab(self.tabs.tab("Active"), [t for t in tasks if t['status'] != 'accomplished'])
-        self._populate_tab(self.tabs.tab("Accomplished"), [t for t in tasks if t['status'] == 'accomplished'])
+        self._populate_tab(self.tabs.tab("Active"), [t for t in tasks if t['status'] != 'Completed'])
+        self._populate_tab(self.tabs.tab("Accomplished"), [t for t in tasks if t['status'] == 'Completed'])
 
     def _populate_tab(self, tab, tasks):
         for widget in tab.winfo_children():
             widget.destroy()
             
         for task in tasks:
-            card = BroCard(
-                tab, 
-                title=task['title'], 
-                subtitle=f"Status: {task['status'].upper()}", 
-                body_text=f"Location: {task['location_from']} → {task['location_to']}",
-                role="bro"
-            )
+            card = task_card(tab, task, role="bro")
             card.pack(fill="x", pady=5, padx=10)
             
-            if task['status'] == 'accepted' or task['status'] == 'in_progress':
+            if task['status'] == 'Assigned':
                 BroButton(card.container, text="Confirm Payment Received", role="bro", command=lambda t=task: self.mark_paid(t)).pack(pady=(10, 0), anchor="w")
 
     def mark_paid(self, task):

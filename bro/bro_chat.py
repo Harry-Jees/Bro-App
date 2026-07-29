@@ -29,9 +29,11 @@ class BroChatView(ctk.CTkFrame):
         self.right = ctk.CTkFrame(self.paned, fg_color="white")
         self.right.pack(side="left", fill="both", expand=True)
 
+        from design.templates.theme import ROLE_COLOURS
+
         self.header_label = ctk.CTkLabel(
             self.right, text="Select a task to begin chat",
-            font=("Segoe UI", 14, "bold"), text_color="#7B4FD4"
+            font=("Segoe UI", 14, "bold"), text_color=ROLE_COLOURS["bro"]
         )
         self.header_label.pack(pady=10)
 
@@ -54,13 +56,15 @@ class BroChatView(ctk.CTkFrame):
 
     def _load_tasks(self):
         tasks = get_tasks_by_bro(self.master_window.current_user["user_id"])
-        active = [t for t in tasks if t["status"] in ("accepted", "in_progress")]
+        active = [t for t in tasks if t["status"] == "Assigned"]
         for t in active:
             buddy = get_user_by_id(t["created_by"])
+            from design.templates.theme import ROLE_COLOURS
+
             btn = ctk.CTkButton(
                 self.left, text=f"{t['title']}\n{buddy['name']}",
                 fg_color="transparent", text_color="#2C2C2C",
-                hover_color="#7B4FD4", anchor="w", height=50,
+                hover_color=ROLE_COLOURS["bro"], anchor="w", height=50,
                 command=lambda tid=t["task_id"], b=buddy: self._select(tid, b),
             )
             btn.pack(fill="x", pady=2)

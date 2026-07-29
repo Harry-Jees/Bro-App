@@ -1,5 +1,5 @@
 import customtkinter as ctk
-from design.components.card import BroCard
+from design.components.task_card import task_card
 from database.queries.task_queries import get_tasks_by_buddy
 
 class MyTasksView(ctk.CTkFrame):
@@ -24,10 +24,10 @@ class MyTasksView(ctk.CTkFrame):
         
         # Clear tabs and re-populate
         # self.tabs is persistent, we just populate content inside each
-        self._populate_tab(self.tabs.tab("Open"), [t for t in tasks if t['status'] == 'open'])
-        self._populate_tab(self.tabs.tab("Accepted"), [t for t in tasks if t['status'] == 'accepted'])
-        self._populate_tab(self.tabs.tab("In Progress"), [t for t in tasks if t['status'] == 'in_progress'])
-        self._populate_tab(self.tabs.tab("Accomplished"), [t for t in tasks if t['status'] == 'accomplished'])
+        self._populate_tab(self.tabs.tab("Open"), [t for t in tasks if t['status'] == 'Open'])
+        self._populate_tab(self.tabs.tab("Accepted"), [t for t in tasks if t['status'] == 'Assigned'])
+        self._populate_tab(self.tabs.tab("In Progress"), [])
+        self._populate_tab(self.tabs.tab("Accomplished"), [t for t in tasks if t['status'] == 'Completed'])
 
     def _populate_tab(self, tab, tasks):
         for widget in tab.winfo_children():
@@ -38,15 +38,11 @@ class MyTasksView(ctk.CTkFrame):
             return
             
         for task in tasks:
-            BroCard(
-                tab, 
-                title=task['title'], 
-                subtitle=f"Category: {task['category']}", 
-                body_text=f"Scheduled: {task.get('scheduled_at', 'N/A')}",
-                role="buddy",
+            task_card(
+                tab, task, role="buddy",
                 on_click=lambda t=task: self.show_detail(t)
             ).pack(fill="x", pady=5, padx=10)
 
     def show_detail(self, task):
-        from buddy.task_detail import TaskDetailView
+        from Buddy.task_detail import TaskDetailView
         self.master_window.switch_frame(lambda master: TaskDetailView(master, task['task_id']))

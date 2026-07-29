@@ -5,7 +5,7 @@
 - [x] Ignore `credentials.txt` in git
 - [x] Verify Python dependencies are installed
 - [x] Add a bootstrap script for creating `bro_app` and loading `schema.sql`
-- [ ] Start the local MySQL server on the chosen port
+- [x] Start the local MySQL server on the chosen port
 - [x] Confirm schema is loaded into `bro_app`
 - [x] Run a live database connection smoke test once MySQL is running
-- [ ] Launch the app end-to-end
+- [x] Launch the app end-to-end

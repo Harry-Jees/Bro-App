@@ -12,6 +12,15 @@
 
 Store your MySQL login in `credentials.txt` or via `BROAPP_*` environment variables:
 
+Application SQL is centralized in `db_helper.py`; all data values use MySQL `%s`
+placeholders, and writes commit explicitly or roll back on failure.
+
+After setup, seed linked demo data with:
+
+```text
+python -m database.seed_sample_data
+```
+
 ```python
 DB_HOST = "localhost"
 DB_USER = "root"

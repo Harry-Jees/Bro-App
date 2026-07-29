@@ -1,21 +1,26 @@
 # design/templates/theme.py
 
+PRIMARY = "#6200EE"
+PRIMARY_HOVER = "#4B00B8"
+
 # Role Colours
 ROLE_COLOURS = {
-    "buddy": "#1A6FD4", 
-    "bro": "#7B4FD4", 
-    "dude": "#D4A017"
+    "buddy": "#1A6FD4",
+    "bro": "#1A6FD4",
+    "dude": "#1A6FD4"
 }
 
 # Theme Colours
-BG_LIGHT = "#FFFFFF"
-BG_DARK = "#1E1E1E"
-SURFACE_LIGHT = "#F5F5F5"
-SURFACE_DARK = "#2A2A2A"
-TEXT_LIGHT = "#2C2C2C"
-TEXT_DARK = "#E0E0E0"
-TEXT_MUTED = "#777777"
-BORDER_LIGHT = "#E0E0E0"
+BG_LIGHT = ("#F8F7FC", "#15131A")
+BG_DARK = ("#F8F7FC", "#15131A")
+SURFACE_LIGHT = ("#FFFFFF", "#211E27")
+SURFACE_DARK = ("#F1EEF7", "#2B2633")
+TEXT_LIGHT = ("#1B1720", "#F7F2FA")
+TEXT_DARK = ("#1B1720", "#F7F2FA")
+TEXT_MUTED = ("#6F6875", "#BDB5C6")
+BORDER_LIGHT = ("#E4DFEA", "#403848")
+INPUT_BACKGROUND = ("#FFFFFF", "#211E27")
+SIDEBAR_BACKGROUND = ("#F0ECF7", "#1D1923")
 DANGER = "#D93025"
 SUCCESS = "#2E7D32"
 
@@ -27,6 +32,6 @@ FONT_SMALL = ("Segoe UI", 11)
 FONT_NOTIF = ("Segoe UI", 12)
 
 # Dimensions
-RADIUS = 8
-PADDING = 14
-SPACING = 8
+RADIUS = 10
+PADDING = 20
+SPACING = 10

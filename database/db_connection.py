@@ -1,5 +1,7 @@
-import mysql.connector
-from database.db_config import get_connection_settings
+from db_helper import DatabaseError, execute as _execute, get_connection as _get_connection
+
+
+_last_error = None
 
 
 def get_connection(include_database=True):
@@ -7,10 +9,9 @@ def get_connection(include_database=True):
     Returns a MySQL connection object using credentials from db_config.py.
     """
     try:
-        conn = mysql.connector.connect(**get_connection_settings(include_database=include_database))
-        return conn
-    except mysql.connector.Error as err:
-        print(f"Error: {err}")
+        return _get_connection(include_database=include_database)
+    except DatabaseError as error:
+        print(f"Database connection error: {error}")
         return None
 
 
@@ -30,22 +31,16 @@ def execute_query(query, params=None, commit=False):
     """
     Utility function to execute a query and optionally commit changes.
     """
-    conn = get_connection()
-    if not conn:
-        return None
-    
-    cursor = conn.cursor(dictionary=True)
+    global _last_error
+    _last_error = None
     try:
-        cursor.execute(query, params)
-        if commit:
-            conn.commit()
-            result = cursor.lastrowid
-        else:
-            result = cursor.fetchall()
-        return result
-    except mysql.connector.Error as err:
-        print(f"Database Error: {err}")
+        return _execute(query, params or (), commit=commit)
+    except DatabaseError as error:
+        _last_error = error
+        print(f"Database error: {error}")
         return None
-    finally:
-        cursor.close()
-        conn.close()
+
+
+def get_last_error():
+    """Return the most recent query error for user-facing UI handling."""
+    return _last_error

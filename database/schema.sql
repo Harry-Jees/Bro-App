@@ -43,13 +43,16 @@ CREATE TABLE IF NOT EXISTS dude_details (
 CREATE TABLE IF NOT EXISTS tasks (
     task_id       INT AUTO_INCREMENT PRIMARY KEY,
     title         VARCHAR(200) NOT NULL,
-    category      ENUM('errand','transport','lifestyle','home_assist','custom') NOT NULL,
+    category      VARCHAR(150) NOT NULL,
     description   TEXT,
     city          ENUM('city_a', 'city_b', 'city_c') NOT NULL,
-    location_from VARCHAR(150),
-    location_to   VARCHAR(150),
+    pickup_location VARCHAR(255),
+    drop_location   VARCHAR(255),
+    urgency_level ENUM('Normal', 'Urgent', 'Emergency') DEFAULT 'Normal',
+    budget        DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    contact_num   VARCHAR(30) NOT NULL,
     scheduled_at  DATETIME,
-    status        ENUM('open','accepted','in_progress','accomplished') DEFAULT 'open',
+    status        ENUM('Open','Assigned','Completed') DEFAULT 'Open',
     buddy_done    TINYINT(1) DEFAULT 0,
     bro_paid      TINYINT(1) DEFAULT 0,
     created_by    INT NOT NULL,   -- buddy user_id
@@ -133,3 +136,45 @@ CREATE TABLE IF NOT EXISTS pooling (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (created_by) REFERENCES users(user_id)
 );
+
+-- Sample outsourced services. These rows are inserted only when the sample
+-- Buddy account already exists, so a clean schema setup remains safe.
+INSERT INTO tasks (title, category, description, city, pickup_location,
+    drop_location, urgency_level, budget, contact_num, created_by)
+SELECT 'Weekly grocery run', 'Grocery & Daily Supplies Delivery',
+    'Pick up household groceries from the local market.', 'city_a',
+    'City Market', 'Aisha Khan Residence', 'Normal', 800.00, '9000000001', user_id
+FROM users WHERE email = 'aisha.khan@broapp.local'
+  AND NOT EXISTS (SELECT 1 FROM tasks WHERE title = 'Weekly grocery run') LIMIT 1;
+
+INSERT INTO tasks (title, category, description, city, pickup_location,
+    drop_location, urgency_level, budget, contact_num, created_by)
+SELECT 'Medicine pickup', 'Hospital & Medical Emergency Support',
+    'Collect prescribed medicine and deliver it quickly.', 'city_a',
+    'City Hospital Pharmacy', 'Aisha Khan Residence', 'Emergency', 500.00, '9000000001', user_id
+FROM users WHERE email = 'aisha.khan@broapp.local'
+  AND NOT EXISTS (SELECT 1 FROM tasks WHERE title = 'Medicine pickup') LIMIT 1;
+
+INSERT INTO tasks (title, category, description, city, pickup_location,
+    drop_location, urgency_level, budget, contact_num, created_by)
+SELECT 'Deep kitchen cleaning', 'Home Cleaning & Deep Clean',
+    'Clean and sanitize the kitchen including cabinets.', 'city_b',
+    'Kabir Singh Residence', NULL, 'Normal', 1500.00, '9000000002', user_id
+FROM users WHERE email = 'kabir.singh@broapp.local'
+  AND NOT EXISTS (SELECT 1 FROM tasks WHERE title = 'Deep kitchen cleaning') LIMIT 1;
+
+INSERT INTO tasks (title, category, description, city, pickup_location,
+    drop_location, urgency_level, budget, contact_num, created_by)
+SELECT 'Airport multi-stop assistance', '3-Way Travel & Logistics',
+    'Assist with pickup, airport stop, and return delivery.', 'city_c',
+    'Meera Iyer Residence', 'City Airport', 'Urgent', 2200.00, '9000000003', user_id
+FROM users WHERE email = 'meera.iyer@broapp.local'
+  AND NOT EXISTS (SELECT 1 FROM tasks WHERE title = 'Airport multi-stop assistance') LIMIT 1;
+
+INSERT INTO tasks (title, category, description, city, pickup_location,
+    drop_location, urgency_level, budget, contact_num, created_by)
+SELECT 'Dog walking and vet visit', 'Pet Care & Walking',
+    'Walk the dog and accompany it to a scheduled vet appointment.', 'city_a',
+    'Rohan Sharma Residence', 'City Vet Clinic', 'Urgent', 900.00, '9000000004', user_id
+FROM users WHERE email = 'aisha.khan@broapp.local'
+  AND NOT EXISTS (SELECT 1 FROM tasks WHERE title = 'Dog walking and vet visit') LIMIT 1;

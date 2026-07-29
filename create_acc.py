@@ -5,14 +5,15 @@ from design.components.input_field import BroInput
 from design.components.toast import show_toast
 from design.templates.theme import *
 from database.queries.user_queries import create_user, get_user_by_email_any
-import bcrypt
+from database.db_connection import get_last_error
 
-class SignupScreen(ctk.CTk):
-    def __init__(self):
-        super().__init__()
+class SignupScreen(ctk.CTkToplevel):
+    def __init__(self, master):
+        super().__init__(master)
         self.title("BroApp - Create Account")
         self.resizable(False, False)
         self._center_window(500, 520)
+        self.protocol("WM_DELETE_WINDOW", self.open_login)
         
         self.frame = ctk.CTkFrame(self, fg_color=BG_LIGHT, corner_radius=15)
         self.frame.pack(pady=20, padx=30, fill="both", expand=True)
@@ -106,14 +107,14 @@ class SignupScreen(ctk.CTk):
             show_toast(self, "Password min 6 characters", "error")
             return
 
-        # Hash password
-        hashed = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
-
         if get_user_by_email_any(email):
             show_toast(self, "Email already exists", "error")
             return
+        if get_last_error():
+            show_toast(self, "Database unavailable. Please try again.", "error")
+            return
 
-        user_id = create_user(name, email, hashed, role, city)
+        user_id = create_user(name, email, password, role, city)
         if not user_id:
             show_toast(self, "Could not create account", "error")
             return
@@ -122,6 +123,6 @@ class SignupScreen(ctk.CTk):
         self.after(1200, self.open_login)
 
     def open_login(self, *args):
-        from openup_loginpage import LoginScreen
+        if self.master:
+            self.master.deiconify()
         self.destroy()
-        LoginScreen().mainloop()

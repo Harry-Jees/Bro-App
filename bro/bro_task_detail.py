@@ -17,14 +17,18 @@ class BroTaskDetailView(ctk.CTkFrame):
             
         ctk.CTkLabel(self, text=self.task['title'], font=("Segoe UI", 24, "bold")).pack(pady=(20, 5), padx=30, anchor="w")
         
-        details_frame = ctk.CTkFrame(self, fg_color="white", corner_radius=10)
+        details_frame = ctk.CTkFrame(self, fg_color=("#FFFFFF", "#211E27"), corner_radius=10)
         details_frame.pack(fill="both", expand=True, padx=30, pady=20)
         
         buddy = get_user_by_id(self.task['created_by'])
         info = f"""
 Buddy: {buddy['name']}
 Category: {self.task['category']}
-Location: {self.task['location_from']} → {self.task['location_to']}
+Pickup: {self.task.get('pickup_location') or 'Not specified'}
+Drop: {self.task.get('drop_location') or 'Not specified'}
+Urgency: {self.task.get('urgency_level', 'Normal')}
+Budget: ₹{self.task.get('budget', 0)}
+Contact: {self.task.get('contact_num') or 'Not provided'}
 Description:
 {self.task['description']}
         """
@@ -34,7 +38,7 @@ Description:
         btn_frame = ctk.CTkFrame(self, fg_color="transparent")
         btn_frame.pack(fill="x", padx=30, pady=20)
 
-        if self.task['status'] == 'open':
+        if self.task['status'] == 'Open':
             BroButton(btn_frame, text="Accept Task", role="bro", command=self.handle_accept).pack(side="left", padx=(0, 10))
             BroButton(btn_frame, text="Reject", role="bro", button_type="danger", command=self.handle_reject).pack(side="left")
 

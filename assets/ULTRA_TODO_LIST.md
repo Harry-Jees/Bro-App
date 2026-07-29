@@ -150,8 +150,8 @@ PHASE 2 — DATABASE SETUP
         scheduled_at DATETIME
         status ENUM('open','full','completed') DEFAULT 'open'
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-[ ] 2.13 Run schema.sql on local MySQL to create all tables
-[ ] 2.14 Verify all tables created correctly with SHOW TABLES and DESCRIBE each
+[x] 2.13 Run schema.sql on local MySQL to create all tables
+[x] 2.14 Verify all tables created correctly with SHOW TABLES and DESCRIBE each
 [x] 2.15 Write database/db_config.py:
         DB_HOST = "localhost"
         DB_USER = "root"
@@ -162,7 +162,7 @@ PHASE 2 — DATABASE SETUP
         Function get_connection() returns mysql.connector.connect using config
         Function close_connection(conn, cursor) safely closes both
         Wrap in try/except, print error if connection fails
-[ ] 2.17 Test db_connection.py — run a test SELECT 1 to confirm it works
+[x] 2.17 Test db_connection.py — run a test SELECT 1 to confirm it works
 
 =====================================
 PHASE 3 — DESIGN SYSTEM
@@ -260,18 +260,17 @@ PHASE 4 — AUTHENTICATION SCREENS
 =====================================
 
 [x] 4.1 Write openup_loginpage.py:
-        Window size: 500x400, centred on screen
+        Window size: 500x320, centred on screen
         App title "BroApp" at top in large bold text
         Email input field
         Password input field (masked)
-        Role selector: CTkSegmentedButton with Buddy / Bro / Dude
-        Login button (role colour changes based on selection)
+        Login button
         "Create Account" link text at bottom
         On login click:
           - Validate fields not empty
-          - Query: SELECT * FROM users WHERE email=? AND role=?
+          - Query: SELECT * FROM users WHERE email=?
           - Verify bcrypt password
-          - If valid: load role home screen, pass user dict
+          - If valid: load the user's saved role home screen
           - If invalid: show error toast "Invalid email or password"
         On "Create Account" click: open create_acc.py
 
@@ -299,7 +298,7 @@ PHASE 5 — DATABASE QUERY FUNCTIONS
 =====================================
 
 [x] 5.1 Write database/queries/user_queries.py:
-        get_user_by_email(email, role) → returns user dict or None
+        get_user_by_email_any(email) → returns user dict or None
         get_user_by_id(user_id) → returns user dict
         get_all_users_by_role(role) → returns list
         get_all_users_by_city(city) → returns list
@@ -601,14 +600,14 @@ PHASE 9 — COMMON PAGES
 PHASE 10 — MAIN ENTRY POINT
 =====================================
 
-[ ] 10.1 Write main.py:
+[x] 10.1 Write main.py:
         Import customtkinter
         Set default appearance mode to light
         Set default colour theme to blue
         Launch openup_loginpage.py window
         mainloop()
 
-[ ] 10.2 Ensure navigation flow works end to end:
+[x] 10.2 Ensure navigation flow works end to end:
         main.py → login → (buddy home OR bro home OR dude dashboard)
         Each home screen navigates between its own module screens
         Logout from any screen returns to login
@@ -689,7 +688,7 @@ PHASE 12 — FINAL CHECKS
 
 [ ] 12.9 Final GitHub commit: "BroApp v1.0 — complete"
 
-[ ] 12.10 Write README.md with:
+[x] 12.10 Write README.md with:
          Project name and description
          Setup instructions (MySQL, pip install, run schema.sql, python main.py)
          User type descriptions

@@ -1,5 +1,5 @@
 import customtkinter as ctk
-from design.templates.theme import ROLE_COLOURS
+from design.templates.theme import BORDER_LIGHT, INPUT_BACKGROUND, ROLE_COLOURS, TEXT_LIGHT, TEXT_MUTED
 
 class BroInput(ctk.CTkEntry):
     def __init__(self, master, placeholder="", role="buddy", is_password=False, **kwargs):
@@ -15,10 +15,10 @@ class BroInput(ctk.CTkEntry):
             height=36,
             corner_radius=6,
             border_width=1,
-            border_color="#CCCCCC",
-            fg_color="#FFFFFF",
-            text_color="#2C2C2C",
-            placeholder_text_color="#777777",
+            border_color=BORDER_LIGHT,
+            fg_color=INPUT_BACKGROUND,
+            text_color=TEXT_LIGHT,
+            placeholder_text_color=TEXT_MUTED,
             font=("Segoe UI", 13),
             **kwargs
         )
@@ -32,4 +32,4 @@ class BroInput(ctk.CTkEntry):
         self.configure(border_color=self.role_color)
 
     def _on_focus_out(self, event):
-        self.configure(border_color="#CCCCCC")
+        self.configure(border_color=BORDER_LIGHT)

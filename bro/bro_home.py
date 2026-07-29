@@ -2,10 +2,11 @@ import customtkinter as ctk
 from design.templates.base_window import BaseWindow
 from design.components.card import BroCard
 from database.queries.task_queries import get_open_tasks_by_city
+from design.templates.theme import FONT_BODY, FONT_HEADING, FONT_SUBHEAD, ROLE_COLOURS, TEXT_LIGHT, TEXT_MUTED
 
 class BroHome(BaseWindow):
-    def __init__(self, user, role):
-        super().__init__(user, role)
+    def __init__(self, master, user, role):
+        super().__init__(master, user, role)
 
         self.nav_items = [
             "Home", "Available Tasks", "My Tasks",
@@ -17,18 +18,20 @@ class BroHome(BaseWindow):
     # ── Home screen ─────────────────────────────────────────
 
     def show_home(self):
+        self.set_active_nav("Home")
+
         for w in self.content_frame.winfo_children():
             w.destroy()
 
         ctk.CTkLabel(
             self.content_frame, text="Bro Dashboard",
-            font=("Segoe UI", 24, "bold"), text_color="#7B4FD4", anchor="w",
+            font=FONT_HEADING, text_color=ROLE_COLOURS["bro"], anchor="w",
         ).pack(pady=(30, 5), padx=30, fill="x")
 
         ctk.CTkLabel(
             self.content_frame,
             text="Tasks Available in " + self.current_user["city"],
-            font=("Segoe UI", 16), text_color="#777777", anchor="w",
+            font=FONT_BODY, text_color=TEXT_MUTED, anchor="w",
         ).pack(padx=30, fill="x")
 
         tasks = get_open_tasks_by_city(self.current_user["city"])
@@ -40,7 +43,7 @@ class BroHome(BaseWindow):
 
         ctk.CTkLabel(
             self.content_frame, text="Newest Tasks",
-            font=("Segoe UI", 16, "bold"),
+            font=FONT_SUBHEAD, text_color=TEXT_LIGHT,
         ).pack(padx=30, anchor="w", pady=(10, 5))
 
         for task in tasks[:3]:
@@ -48,7 +51,7 @@ class BroHome(BaseWindow):
             BroCard(
                 self.content_frame,
                 title=task["title"],
-                subtitle=f"{task['location_from']} → {task['location_to']}",
+                subtitle=f"{task.get('pickup_location') or 'Pickup not specified'} → {task.get('drop_location') or 'Drop not specified'}",
                 body_text=f"Category: {task['category']}\n{desc[:50]}...",
                 role="bro",
             ).pack(fill="x", padx=30, pady=5)
@@ -60,17 +63,17 @@ class BroHome(BaseWindow):
         if item == "Home":
             self.show_home()
         elif item == "Available Tasks":
-            from bro.task_list import TaskListView
+            from Bro.task_list import TaskListView
             self.switch_frame(TaskListView)
         elif item == "My Tasks":
-            from bro.my_tasks import BroMyTasksView
+            from Bro.my_tasks import BroMyTasksView
             self.switch_frame(BroMyTasksView)
         elif item == "Chat":
-            from bro.bro_chat import BroChatView
+            from Bro.bro_chat import BroChatView
             self.switch_frame(BroChatView)
         elif item == "History":
-            from bro.bro_history import BroHistoryView
+            from Bro.bro_history import BroHistoryView
             self.switch_frame(BroHistoryView)
         elif item == "Notifications":
-            from bro.bro_notifications import BroNotificationsView
+            from Bro.bro_notifications import BroNotificationsView
             self.switch_frame(BroNotificationsView)

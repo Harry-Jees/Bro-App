@@ -1,3 +1,5 @@
+import bcrypt
+
 from database.db_connection import execute_query
 
 # 5.1 User Queries
@@ -17,6 +19,7 @@ def get_user_by_email_any(email):
     return results[0] if results else None
 
 def create_user(name, email, password, role, city):
+    password = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
     query = "INSERT INTO users (name, email, password, role, city) VALUES (%s, %s, %s, %s, %s)"
     user_id = execute_query(query, (name, email, password, role, city), commit=True)
     if not user_id:

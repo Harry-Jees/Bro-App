@@ -25,14 +25,16 @@ class TaskDetailView(ctk.CTkFrame):
             font=("Segoe UI", 24, "bold"),
         ).pack(pady=(20, 5), padx=30, anchor="w")
 
+        from design.templates.theme import ROLE_COLOURS
+
         ctk.CTkLabel(
             self,
             text=self.task['status'].replace('_', ' ').title(),
             font=("Segoe UI", 12, "bold"),
-            text_color="#1A6FD4",
+            text_color=ROLE_COLOURS["buddy"],
         ).pack(padx=30, anchor="w")
 
-        details_frame = ctk.CTkFrame(self, fg_color="white", corner_radius=10)
+        details_frame = ctk.CTkFrame(self, fg_color=("#FFFFFF", "#211E27"), corner_radius=10)
         details_frame.pack(fill="both", expand=True, padx=30, pady=20)
 
         assigned_bro = None
@@ -41,7 +43,11 @@ class TaskDetailView(ctk.CTkFrame):
 
         info_text = f"""
 Category: {self.task['category']}
-Location: {self.task['location_from']} → {self.task['location_to']}
+Pickup: {self.task.get('pickup_location') or 'Not specified'}
+Drop: {self.task.get('drop_location') or 'Not specified'}
+Urgency: {self.task.get('urgency_level', 'Normal')}
+Budget: ₹{self.task.get('budget', 0)}
+Contact: {self.task.get('contact_num') or 'Not provided'}
 City: {self.task['city']}
 Description:
 {self.task['description']}
@@ -68,7 +74,7 @@ Description:
         btn_frame = ctk.CTkFrame(self, fg_color="transparent")
         btn_frame.pack(fill="x", padx=30, pady=20)
 
-        if self.task['status'] in ('accepted', 'in_progress'):
+        if self.task['status'] == 'Assigned':
             BroButton(
                 btn_frame,
                 text="Mark Task Done",

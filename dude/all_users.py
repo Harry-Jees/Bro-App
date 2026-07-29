@@ -12,8 +12,10 @@ class AllUsersView(ctk.CTkFrame):
             self, text="All Users", font=("Segoe UI", 22, "bold")
         ).pack(pady=(20, 10), padx=30, anchor="w")
 
+        from design.templates.theme import ROLE_COLOURS
+
         self.tabs = ctk.CTkTabview(
-            self, segmented_button_selected_color="#D4A017"
+            self, segmented_button_selected_color=ROLE_COLOURS["dude"]
         )
         self.tabs.pack(fill="both", expand=True, padx=20, pady=10)
 

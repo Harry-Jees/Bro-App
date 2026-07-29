@@ -1,16 +1,14 @@
 import customtkinter as ctk
-from design.templates.theme import ROLE_COLOURS, DANGER
+from design.templates.theme import FONT_BODY, FONT_HEADING, ROLE_COLOURS, DANGER, SIDEBAR_BACKGROUND, TEXT_LIGHT, TEXT_MUTED
 
 class Sidebar(ctk.CTkFrame):
     def __init__(self, master, role="buddy", user=None, nav_items=None, on_navigate=None, **kwargs):
         role_color = ROLE_COLOURS.get(role, ROLE_COLOURS["buddy"])
-        bg_tint = self._lighten(role_color, 0.9)
-        
         super().__init__(
             master, 
             width=200, 
             corner_radius=0, 
-            fg_color=bg_tint, 
+            fg_color=SIDEBAR_BACKGROUND,
             **kwargs
         )
         self.role = role
@@ -21,12 +19,12 @@ class Sidebar(ctk.CTkFrame):
         
         # Top: Logo & User Info
         self.logo_label = ctk.CTkLabel(
-            self, text="BroApp", font=("Segoe UI", 24, "bold"), text_color=role_color
+            self, text="BroApp", font=FONT_HEADING, text_color=role_color
         )
         self.logo_label.pack(pady=(30, 10))
         
         self.user_label = ctk.CTkLabel(
-            self, text=user.get('name', 'User') if user else 'Guest', font=("Segoe UI", 14, "bold"), text_color="#2C2C2C"
+            self, text=user.get('name', 'User') if user else 'Guest', font=FONT_BODY, text_color=TEXT_LIGHT
         )
         self.user_label.pack(pady=(0, 5))
         
@@ -45,15 +43,18 @@ class Sidebar(ctk.CTkFrame):
                     text=item, 
                     height=44, 
                     fg_color="transparent", 
-                    text_color="#2C2C2C",
+                    text_color=TEXT_LIGHT,
                     hover_color=role_color,
                     anchor="w",
                     corner_radius=0,
-                    font=("Segoe UI", 13),
+                    font=FONT_BODY,
                     command=lambda i=item: self._handle_click(i)
                 )
                 btn.pack(fill="x")
                 self.buttons[item] = btn
+
+        if nav_items:
+            self.set_active_item(nav_items[0])
 
         # Bottom: Logout
         self.logout_btn = ctk.CTkButton(
@@ -67,17 +68,37 @@ class Sidebar(ctk.CTkFrame):
         )
         self.logout_btn.pack(side="bottom", fill="x", pady=20)
 
-    def _handle_click(self, item):
-        # Update active state UI
+        self.theme_btn = ctk.CTkButton(
+            self,
+            text="Toggle appearance",
+            fg_color="transparent",
+            text_color=TEXT_MUTED,
+            hover_color=SIDEBAR_BACKGROUND,
+            font=("Segoe UI", 11),
+            command=self._toggle_theme,
+        )
+        self.theme_btn.pack(side="bottom", fill="x", pady=(0, 4))
+
+    def set_active_item(self, item):
+        if item is None:
+            return
+
         if self.active_button:
-            self.active_button.configure(fg_color="transparent", text_color="#2C2C2C")
-        
+            self.active_button.configure(fg_color="transparent", text_color=TEXT_LIGHT)
+
         if item in self.buttons:
             self.active_button = self.buttons[item]
             self.active_button.configure(fg_color=self.role_color, text_color="white")
-            
+
+    def _handle_click(self, item):
+        self.set_active_item(item)
+
         if self.on_navigate:
             self.on_navigate(item)
+
+    def _toggle_theme(self):
+        if hasattr(self.master, "toggle_theme"):
+            self.master.toggle_theme()
 
     def _lighten(self, hex_color, factor):
         hex_color = hex_color.lstrip('#')

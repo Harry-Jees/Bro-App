@@ -27,8 +27,10 @@ class BuddyChatView(ctk.CTkFrame):
         self.input_area = ctk.CTkFrame(self.right_panel, fg_color="transparent")
         self.input_area.pack(fill="x", padx=10, pady=(0, 10))
         
+        from design.templates.theme import ROLE_COLOURS
+
         self.entry = ctk.CTkEntry(self.input_area, font=("Segoe UI", 13))
         self.entry.pack(side="left", fill="x", expand=True, padx=(0, 10))
         
-        self.send_btn = ctk.CTkButton(self.input_area, text="Send", width=60, fg_color="#1A6FD4")
+        self.send_btn = ctk.CTkButton(self.input_area, text="Send", width=60, fg_color=ROLE_COLOURS["buddy"])
         self.send_btn.pack(side="left")

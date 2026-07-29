@@ -101,6 +101,64 @@ def _verify_tables(expected_tables):
         raise RuntimeError(f"Missing tables after setup: {', '.join(missing_tables)}")
 
 
+def _migrate_tasks_table():
+    """Upgrade the original task columns without dropping existing data."""
+    connection = get_connection()
+    if not connection:
+        raise RuntimeError("Could not connect while upgrading the tasks table.")
+    cursor = connection.cursor(dictionary=True)
+    try:
+        cursor.execute(
+            """SELECT column_name FROM information_schema.columns
+               WHERE table_schema = %s AND table_name = 'tasks'""",
+            (DB_NAME,),
+        )
+        columns = {row["column_name"] for row in cursor.fetchall()}
+        if not columns:
+            return
+
+        if "location_from" in columns and "pickup_location" not in columns:
+            cursor.execute(
+                "ALTER TABLE tasks CHANGE location_from pickup_location VARCHAR(255)"
+            )
+        if "location_to" in columns and "drop_location" not in columns:
+            cursor.execute(
+                "ALTER TABLE tasks CHANGE location_to drop_location VARCHAR(255)"
+            )
+        if "urgency_level" not in columns:
+            cursor.execute(
+                "ALTER TABLE tasks ADD COLUMN urgency_level ENUM('Normal','Urgent','Emergency') DEFAULT 'Normal'"
+            )
+        if "budget" not in columns:
+            cursor.execute(
+                "ALTER TABLE tasks ADD COLUMN budget DECIMAL(10,2) NOT NULL DEFAULT 0.00"
+            )
+        if "contact_num" not in columns:
+            cursor.execute(
+                "ALTER TABLE tasks ADD COLUMN contact_num VARCHAR(30) NOT NULL DEFAULT ''"
+            )
+
+        cursor.execute(
+            """UPDATE tasks SET status = CASE status
+               WHEN 'open' THEN 'Open'
+               WHEN 'accepted' THEN 'Assigned'
+               WHEN 'in_progress' THEN 'Assigned'
+               WHEN 'accomplished' THEN 'Completed'
+               ELSE status END"""
+        )
+        cursor.execute("ALTER TABLE tasks MODIFY category VARCHAR(150) NOT NULL")
+        cursor.execute(
+            "ALTER TABLE tasks MODIFY status ENUM('Open','Assigned','Completed') DEFAULT 'Open'"
+        )
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        cursor.close()
+        connection.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description="Create the BroApp MySQL database and tables.")
     parser.add_argument(
@@ -120,6 +178,7 @@ def main():
         raise FileNotFoundError(f"Schema file not found: {args.schema}")
 
     _ensure_database_exists()
+    _migrate_tasks_table()
 
     connection = get_connection()
     if not connection:

@@ -1,5 +1,13 @@
 import customtkinter as ctk
-from design.templates.theme import SURFACE_LIGHT, BORDER_LIGHT, ROLE_COLOURS
+from design.templates.theme import (
+    BORDER_LIGHT,
+    FONT_BODY,
+    FONT_SUBHEAD,
+    ROLE_COLOURS,
+    SURFACE_LIGHT,
+    TEXT_LIGHT,
+    TEXT_MUTED,
+)
 
 class BroCard(ctk.CTkFrame):
     def __init__(self, master, title="", subtitle="", body_text="", role="buddy", on_click=None, **kwargs):
@@ -25,7 +33,7 @@ class BroCard(ctk.CTkFrame):
         # Title
         if title:
             self.title_label = ctk.CTkLabel(
-                self.container, text=title, font=("Segoe UI", 16, "bold"), text_color="#2C2C2C", anchor="w"
+                self.container, text=title, font=FONT_SUBHEAD, text_color=TEXT_LIGHT, anchor="w"
             )
             self.title_label.pack(fill="x")
             
@@ -39,7 +47,7 @@ class BroCard(ctk.CTkFrame):
         # Body
         if body_text:
             self.body_label = ctk.CTkLabel(
-                self.container, text=body_text, font=("Segoe UI", 13), text_color="#2C2C2C", anchor="w", justify="left", wraplength=kwargs.get('width', 300) - 40
+                self.container, text=body_text, font=FONT_BODY, text_color=TEXT_MUTED, anchor="w", justify="left", wraplength=kwargs.get('width', 300) - 40
             )
             self.body_label.pack(fill="x", pady=(5, 0))
 

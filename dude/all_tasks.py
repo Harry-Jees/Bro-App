@@ -1,6 +1,7 @@
 import customtkinter as ctk
 from design.components.card import BroCard
 from database.db_connection import execute_query
+from database.task_constants import TASK_STATUSES
 from database.queries.user_queries import get_user_by_id
 
 class AllTasksView(ctk.CTkFrame):
@@ -20,19 +21,21 @@ class AllTasksView(ctk.CTkFrame):
         filter_frame = ctk.CTkFrame(self, fg_color="transparent")
         filter_frame.pack(fill="x", padx=30, pady=(0, 10))
 
+        from design.templates.theme import ROLE_COLOURS
+
         self.city_var = ctk.StringVar(value="All")
         ctk.CTkOptionMenu(
             filter_frame, values=["All", "city_a", "city_b", "city_c"],
-            variable=self.city_var, fg_color="#D4A017",
-            button_color="#D4A017", command=lambda _: self._refresh(),
+            variable=self.city_var, fg_color=ROLE_COLOURS["dude"],
+            button_color=ROLE_COLOURS["dude"], command=lambda _: self._refresh(),
         ).pack(side="left", padx=(0, 10))
 
         self.status_var = ctk.StringVar(value="All")
         ctk.CTkOptionMenu(
             filter_frame,
-            values=["All", "open", "accepted", "in_progress", "accomplished"],
-            variable=self.status_var, fg_color="#D4A017",
-            button_color="#D4A017", command=lambda _: self._refresh(),
+            values=["All"] + TASK_STATUSES,
+            variable=self.status_var, fg_color=ROLE_COLOURS["dude"],
+            button_color=ROLE_COLOURS["dude"], command=lambda _: self._refresh(),
         ).pack(side="left")
 
         self.scroll = ctk.CTkScrollableFrame(self, fg_color="transparent")
@@ -76,7 +79,8 @@ class AllTasksView(ctk.CTkFrame):
                 subtitle=f"{t['status'].upper()} | {t['city']}",
                 body_text=(
                     f"Buddy: {buddy_name} | Bro: {bro_name}\n"
-                    f"Category: {t['category']} | "
+                    f"Category: {t['category']} | Urgency: {t.get('urgency_level', 'Normal')} | Budget: ₹{t.get('budget', 0)}\n"
+                    f"Pickup: {t.get('pickup_location') or 'N/A'} | Drop: {t.get('drop_location') or 'N/A'}\n"
                     f"Created: {t['created_at'].strftime('%Y-%m-%d')}"
                 ),
                 role="dude",

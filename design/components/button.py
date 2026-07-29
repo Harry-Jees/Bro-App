@@ -1,5 +1,5 @@
 import customtkinter as ctk
-from design.templates.theme import ROLE_COLOURS, DANGER, SUCCESS
+from design.templates.theme import ROLE_COLOURS, DANGER, SURFACE_LIGHT, TEXT_LIGHT
 
 class BroButton(ctk.CTkButton):
     def __init__(self, master, text, role="buddy", button_type="primary", command=None, **kwargs):
@@ -18,11 +18,11 @@ class BroButton(ctk.CTkButton):
         border_color = role_color
 
         if button_type == "secondary":
-            fg_color = "#FFFFFF"
+            fg_color = SURFACE_LIGHT
             border_color = role_color
             border_width = 1
             text_color = role_color
-            hover_color = "#F0F0F0"
+            hover_color = SURFACE_LIGHT
         elif button_type == "danger":
             fg_color = DANGER
             hover_color = self._darken(DANGER)
@@ -45,8 +45,8 @@ class BroButton(ctk.CTkButton):
             border_width=border_width,
             border_color=border_color,
             corner_radius=8,
-            font=("Segoe UI", 13),
-            height=36,
+            font=("Segoe UI", 13, "bold"),
+            height=40,
             **kwargs
         )
 

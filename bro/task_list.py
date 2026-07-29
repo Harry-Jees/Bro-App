@@ -1,5 +1,5 @@
 import customtkinter as ctk
-from design.components.card import BroCard
+from design.components.task_card import task_card
 from database.queries.task_queries import get_open_tasks_by_city
 
 class TaskListView(ctk.CTkFrame):
@@ -24,15 +24,11 @@ class TaskListView(ctk.CTkFrame):
             return
 
         for task in tasks:
-            BroCard(
-                self.scroll,
-                title=task['title'],
-                subtitle=f"{task['location_from']} → {task['location_to']}",
-                body_text=f"Category: {task['category']}\nScheduled: {task.get('scheduled_at', 'N/A')}",
-                role="bro",
+            task_card(
+                self.scroll, task, role="bro",
                 on_click=lambda t=task: self.show_detail(t)
             ).pack(fill="x", pady=5, padx=10)
 
     def show_detail(self, task):
-        from bro.bro_task_detail import BroTaskDetailView
+        from Bro.bro_task_detail import BroTaskDetailView
         self.master_window.switch_frame(lambda master: BroTaskDetailView(master, task['task_id']))
