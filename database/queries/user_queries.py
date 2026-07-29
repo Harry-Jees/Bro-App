@@ -42,6 +42,16 @@ def get_all_users_by_city(city):
     query = "SELECT * FROM users WHERE city = %s"
     return execute_query(query, (city,))
 
+
+def update_user_city(user_id, city):
+    """Update a user's current city and return whether it changed."""
+    result = execute_query(
+        "UPDATE users SET city = %s WHERE user_id = %s",
+        (city, user_id),
+        commit=True,
+    )
+    return result is not None
+
 def get_bro_details(bro_id):
     query = "SELECT * FROM bro_details WHERE bro_id = %s"
     results = execute_query(query, (bro_id,))

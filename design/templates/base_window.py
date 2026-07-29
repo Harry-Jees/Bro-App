@@ -54,8 +54,10 @@ class BaseWindow(ctk.CTkToplevel):
             widget.destroy()
         new_frame_class(self.content_frame).pack(fill="both", expand=True)
 
-    def toggle_theme(self):
-        self.appearance_mode = "dark" if self.appearance_mode == "light" else "light"
+    def toggle_theme(self, dark_mode=None):
+        if dark_mode is None:
+            dark_mode = self.appearance_mode == "light"
+        self.appearance_mode = "dark" if dark_mode else "light"
         ctk.set_appearance_mode(self.appearance_mode)
         self.content_frame.configure(fg_color=BG_LIGHT)
 

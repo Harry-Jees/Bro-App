@@ -3,7 +3,8 @@ from design.components.button import BroButton
 from design.components.toast import show_toast
 from database.queries.task_queries import get_task_by_id, set_buddy_done
 from database.queries.user_queries import get_user_by_id, create_notification
-from design.templates.base_window import BuddyChatView
+from Buddy.buddy_chat import BuddyChatView
+from design.templates.theme import SURFACE_LIGHT
 
 class TaskDetailView(ctk.CTkFrame):
     def __init__(self, master, task_id):
@@ -34,7 +35,7 @@ class TaskDetailView(ctk.CTkFrame):
             text_color=ROLE_COLOURS["buddy"],
         ).pack(padx=30, anchor="w")
 
-        details_frame = ctk.CTkFrame(self, fg_color=("#FFFFFF", "#211E27"), corner_radius=10)
+        details_frame = ctk.CTkFrame(self, fg_color=SURFACE_LIGHT, corner_radius=10)
         details_frame.pack(fill="both", expand=True, padx=30, pady=20)
 
         assigned_bro = None

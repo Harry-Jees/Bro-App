@@ -7,7 +7,7 @@ class TaskListView(ctk.CTkFrame):
         super().__init__(master, fg_color="transparent")
         self.master_window = master.master
         
-        ctk.CTkLabel(self, text="Available Tasks", font=("Segoe UI", 22, "bold")).pack(pady=(20, 10), padx=30, anchor="w")
+        ctk.CTkLabel(self, text="Available Tasks Across All Locations", font=("Segoe UI", 22, "bold")).pack(pady=(20, 10), padx=30, anchor="w")
         
         self.scroll = ctk.CTkScrollableFrame(self, fg_color="transparent")
         self.scroll.pack(fill="both", expand=True, padx=20, pady=10)

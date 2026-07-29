@@ -11,6 +11,7 @@ class BroHome(BaseWindow):
         self.nav_items = [
             "Home", "Available Tasks", "My Tasks",
             "Chat", "History", "Notifications",
+            "My Location",
         ]
         self.setup_sidebar(self.nav_items)
         self.show_home()
@@ -30,7 +31,7 @@ class BroHome(BaseWindow):
 
         ctk.CTkLabel(
             self.content_frame,
-            text="Tasks Available in " + self.current_user["city"],
+            text="Tasks Available Across All Locations",
             font=FONT_BODY, text_color=TEXT_MUTED, anchor="w",
         ).pack(padx=30, fill="x")
 
@@ -77,3 +78,6 @@ class BroHome(BaseWindow):
         elif item == "Notifications":
             from Bro.bro_notifications import BroNotificationsView
             self.switch_frame(BroNotificationsView)
+        elif item == "My Location":
+            from common_pages.location_settings import LocationSettingsView
+            self.switch_frame(LocationSettingsView)

@@ -3,7 +3,7 @@ from pathlib import Path
 import customtkinter as ctk
 from PIL import Image, ImageTk
 
-from design.templates.theme import ROLE_COLOURS
+from design.templates.theme import BORDER_LIGHT, PRIMARY, ROLE_COLOURS, TEXT_LIGHT, TEXT_MUTED
 
 
 CITY_LOCATIONS = {
@@ -69,7 +69,7 @@ class MapView(ctk.CTkFrame):
             self,
             width=600,
             height=550,
-            bg="#FFFFFF",
+            bg="#F7F7F8",
             highlightthickness=0,
         )
         self.canvas.pack(padx=10, pady=10)
@@ -88,16 +88,16 @@ class MapView(ctk.CTkFrame):
             except Exception:
                 pass
 
-        self.canvas.configure(bg="#E8F0FE")
+        self.canvas.configure(bg="#F1F3F5")
         for x in range(0, 601, 60):
-            self.canvas.create_line(x, 0, x, 550, fill="#D0D8E8", dash=(2, 4))
+            self.canvas.create_line(x, 0, x, 550, fill="#D9DDE3", dash=(2, 4))
         for y in range(0, 551, 55):
-            self.canvas.create_line(0, y, 600, y, fill="#D0D8E8", dash=(2, 4))
+            self.canvas.create_line(0, y, 600, y, fill="#D9DDE3", dash=(2, 4))
         self.canvas.create_text(
             300,
             20,
             text="city_map.png not found - fallback grid",
-            fill="#777777",
+            fill=TEXT_MUTED[0],
             font=("Segoe UI", 11),
         )
 
@@ -111,7 +111,7 @@ class MapView(ctk.CTkFrame):
                 y - 8,
                 x + 8,
                 y + 8,
-                fill="#AAAAAA",
+                fill="#9CA3AF",
                 outline="#FFFFFF",
                 width=2,
             )
@@ -119,7 +119,7 @@ class MapView(ctk.CTkFrame):
                 x,
                 y + 18,
                 text=name,
-                fill="#2C2C2C",
+                fill=TEXT_LIGHT[0],
                 font=("Segoe UI", 9),
             )
             self._marker_map[name] = (marker, x, y)

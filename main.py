@@ -4,7 +4,7 @@ from openup_loginpage import LoginScreen
 from design.templates.theme import PRIMARY
 
 def main():
-    ctk.set_appearance_mode("System")
+    ctk.set_appearance_mode("dark")
     ctk.set_default_color_theme("blue")
     
     app = LoginScreen()

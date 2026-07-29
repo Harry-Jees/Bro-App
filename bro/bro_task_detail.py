@@ -3,6 +3,7 @@ from design.components.button import BroButton
 from design.components.toast import show_toast
 from database.queries.task_queries import get_task_by_id, accept_task
 from database.queries.user_queries import get_user_by_id, create_notification
+from design.templates.theme import SURFACE_LIGHT
 
 class BroTaskDetailView(ctk.CTkFrame):
     def __init__(self, master, task_id):
@@ -17,7 +18,7 @@ class BroTaskDetailView(ctk.CTkFrame):
             
         ctk.CTkLabel(self, text=self.task['title'], font=("Segoe UI", 24, "bold")).pack(pady=(20, 5), padx=30, anchor="w")
         
-        details_frame = ctk.CTkFrame(self, fg_color=("#FFFFFF", "#211E27"), corner_radius=10)
+        details_frame = ctk.CTkFrame(self, fg_color=SURFACE_LIGHT, corner_radius=10)
         details_frame.pack(fill="both", expand=True, padx=30, pady=20)
         
         buddy = get_user_by_id(self.task['created_by'])

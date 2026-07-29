@@ -1,6 +1,6 @@
 import customtkinter as ctk
 from design.components.button import BroButton
-from design.templates.theme import ROLE_COLOURS
+from design.templates.theme import INPUT_BACKGROUND, ROLE_COLOURS, SURFACE_DARK, SURFACE_LIGHT, TEXT_LIGHT, TEXT_MUTED
 from database.queries.task_queries import get_tasks_by_bro, get_task_by_id
 from database.queries.chat_queries import get_task_chat, send_message
 from database.queries.user_queries import get_user_by_id
@@ -18,15 +18,15 @@ class BroChatView(ctk.CTkFrame):
         )
 
         # Split pane
-        self.paned = ctk.CTkFrame(self, fg_color="white", corner_radius=10)
+        self.paned = ctk.CTkFrame(self, fg_color=SURFACE_LIGHT, corner_radius=10)
         self.paned.pack(fill="both", expand=True, padx=30, pady=10)
 
         # Left: active tasks
-        self.left = ctk.CTkScrollableFrame(self.paned, width=200, fg_color="#F5F0FF")
+        self.left = ctk.CTkScrollableFrame(self.paned, width=200, fg_color=SURFACE_DARK)
         self.left.pack(side="left", fill="y")
 
         # Right: messages
-        self.right = ctk.CTkFrame(self.paned, fg_color="white")
+        self.right = ctk.CTkFrame(self.paned, fg_color=SURFACE_LIGHT)
         self.right.pack(side="left", fill="both", expand=True)
 
         from design.templates.theme import ROLE_COLOURS
@@ -42,7 +42,7 @@ class BroChatView(ctk.CTkFrame):
 
         self.input_bar = ctk.CTkFrame(self.right, fg_color="transparent")
         self.input_bar.pack(fill="x", padx=10, pady=(0, 10))
-        self.entry = ctk.CTkEntry(self.input_bar, font=("Segoe UI", 13))
+        self.entry = ctk.CTkEntry(self.input_bar, fg_color=INPUT_BACKGROUND, text_color=TEXT_LIGHT, placeholder_text_color=TEXT_MUTED, font=("Segoe UI", 13))
         self.entry.pack(side="left", fill="x", expand=True, padx=(0, 10))
         self.entry.bind("<Return>", lambda e: self._send())
         self.send_btn = BroButton(
@@ -63,8 +63,8 @@ class BroChatView(ctk.CTkFrame):
 
             btn = ctk.CTkButton(
                 self.left, text=f"{t['title']}\n{buddy['name']}",
-                fg_color="transparent", text_color="#2C2C2C",
-                hover_color=ROLE_COLOURS["bro"], anchor="w", height=50,
+                fg_color="transparent", text_color=TEXT_LIGHT,
+                hover_color=SURFACE_DARK, anchor="w", height=50,
                 command=lambda tid=t["task_id"], b=buddy: self._select(tid, b),
             )
             btn.pack(fill="x", pady=2)

@@ -1,4 +1,6 @@
 import customtkinter as ctk
+from pathlib import Path
+from PIL import Image
 from design.components.button import BroButton
 from design.components.input_field import BroInput
 from design.components.toast import show_toast
@@ -12,15 +14,25 @@ class LoginScreen(ctk.CTk):
         super().__init__()
         self.title("BroApp - Login")
         self.resizable(False, False)
-        self._center_window(500, 320)
+        self._center_window(500, 520)
         
         # UI Layout
         self.frame = ctk.CTkFrame(self, fg_color=BG_LIGHT, corner_radius=15)
         self.frame.pack(pady=30, padx=30, fill="both", expand=True)
 
-        self.label = ctk.CTkLabel(
-            self.frame, text="BroApp", font=("Segoe UI", 32, "bold"), text_color=TEXT_LIGHT
-        )
+        logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
+        if logo_path.exists() and logo_path.stat().st_size > 0:
+            logo_image = ctk.CTkImage(
+                light_image=Image.open(logo_path),
+                dark_image=Image.open(logo_path),
+                size=(160, 87),
+            )
+            self.label = ctk.CTkLabel(self.frame, image=logo_image, text="")
+            self.label.image = logo_image
+        else:
+            self.label = ctk.CTkLabel(
+                self.frame, text="BroApp", font=("Segoe UI", 32, "bold"), text_color=TEXT_LIGHT
+            )
         self.label.pack(pady=(20, 10))
 
         self.email_input = BroInput(self.frame, placeholder="Email Address")

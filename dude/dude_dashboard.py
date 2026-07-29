@@ -12,6 +12,7 @@ class DudeDashboard(BaseWindow):
         self.nav_items = [
             "Dashboard", "All Tasks", "All Users",
             "Driver Requests", "Reviews", "Notifications",
+            "My Location",
         ]
         self.setup_sidebar(self.nav_items)
         self.show_dashboard()
@@ -98,3 +99,6 @@ class DudeDashboard(BaseWindow):
         elif item == "Notifications":
             from Dude.dude_notifications import DudeNotificationsView
             self.switch_frame(DudeNotificationsView)
+        elif item == "My Location":
+            from common_pages.location_settings import LocationSettingsView
+            self.switch_frame(LocationSettingsView)

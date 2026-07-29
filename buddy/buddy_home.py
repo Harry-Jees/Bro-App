@@ -13,6 +13,7 @@ class BuddyHome(BaseWindow):
         self.nav_items = [
             "Home", "Post Task", "My Tasks", "Find Bro",
             "Request Driver", "Chat", "History", "Notifications",
+            "My Location",
         ]
         self.setup_sidebar(self.nav_items)
         self.show_home()
@@ -84,3 +85,6 @@ class BuddyHome(BaseWindow):
         elif item == "Notifications":
             from Buddy.buddy_notifications import BuddyNotificationsView
             self.switch_frame(BuddyNotificationsView)
+        elif item == "My Location":
+            from common_pages.location_settings import LocationSettingsView
+            self.switch_frame(LocationSettingsView)

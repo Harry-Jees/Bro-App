@@ -1,6 +1,7 @@
 import customtkinter as ctk
 from design.components.task_card import task_card
 from database.queries.task_queries import get_tasks_by_buddy
+from design.templates.theme import PRIMARY
 
 class MyTasksView(ctk.CTkFrame):
     def __init__(self, master):
@@ -8,7 +9,7 @@ class MyTasksView(ctk.CTkFrame):
         self.master_window = master.master
         
         # Tabs for tasks
-        self.tabs = ctk.CTkTabview(self, segmented_button_selected_color="#1A6FD4")
+        self.tabs = ctk.CTkTabview(self, segmented_button_selected_color=PRIMARY)
         self.tabs.pack(fill="both", expand=True, padx=20, pady=20)
         
         self.tabs.add("Open")

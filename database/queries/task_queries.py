@@ -10,7 +10,8 @@ def create_task(title, category, description, city, pickup_location,
     )
 
 def get_open_tasks_by_city(city):
-    return get_tasks(city=city, status="Open")
+    # Bros can accept work from any of the three supported locations.
+    return get_tasks(status="Open")
 
 def get_tasks_by_buddy(buddy_id):
     return get_tasks(created_by=buddy_id)

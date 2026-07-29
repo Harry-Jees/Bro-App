@@ -4,6 +4,7 @@ from design.components.card import BroCard
 from database.queries.user_queries import (
     get_notifications, mark_all_notifications_read, mark_notification_read,
 )
+from design.templates.theme import DANGER, FONT_HEADING, PRIMARY, SUCCESS, TEXT_LIGHT, TEXT_MUTED
 
 
 class NotificationsBase(ctk.CTkFrame):
@@ -20,13 +21,12 @@ class NotificationsBase(ctk.CTkFrame):
         header.pack(fill="x", padx=30, pady=(20, 10))
 
         ctk.CTkLabel(
-            header, text="Notifications", font=("Segoe UI", 22, "bold"),
+            header, text="Notifications", font=FONT_HEADING, text_color=TEXT_LIGHT,
         ).pack(side="left")
 
-        from design.templates.theme import ROLE_COLOURS
         ctk.CTkButton(
             header, text="Mark all as read", fg_color="transparent",
-            text_color=ROLE_COLOURS.get(role, "#1A6FD4"),
+            text_color=PRIMARY,
             font=("Segoe UI", 12),
             command=self._mark_all_read,
         ).pack(side="right")
@@ -67,7 +67,7 @@ class NotificationsBase(ctk.CTkFrame):
         ctk.CTkLabel(
             self.scroll,
             text=heading,
-            font=("Segoe UI", 14, "bold"),
+            font=("Segoe UI", 14, "bold"), text_color=TEXT_LIGHT,
         ).pack(anchor="w", padx=10, pady=(12, 4))
 
         for notification in notifications:
@@ -115,12 +115,12 @@ class NotificationsBase(ctk.CTkFrame):
         from design.templates.theme import ROLE_COLOURS
 
         mapping = {
-            "task_accepted": "#2E7D32",
-            "task_rejected": "#D93025",
-            "task_accomplished": ROLE_COLOURS["buddy"],
-            "driver_assigned": ROLE_COLOURS["dude"],
-            "driver_rejected": "#D93025",
-            "new_review": ROLE_COLOURS["bro"],
-            "new_message": "#777777",
+            "task_accepted": SUCCESS,
+            "task_rejected": DANGER,
+            "task_accomplished": PRIMARY,
+            "driver_assigned": PRIMARY,
+            "driver_rejected": DANGER,
+            "new_review": PRIMARY,
+            "new_message": TEXT_MUTED[0],
         }
-        return mapping.get(ntype, "#E0E0E0")
+        return mapping.get(ntype, BORDER_LIGHT[0])
