@@ -1,3 +1,5 @@
+"""Database connection helpers for BroApp."""
+
 from db_helper import DatabaseError, execute as _execute, get_connection as _get_connection
 
 
@@ -5,6 +7,7 @@ _last_error = None
 
 
 def get_connection(include_database=True):
+    """Return a configured MySQL connection or ``None`` on failure."""
     """
     Returns a MySQL connection object using credentials from db_config.py.
     """
@@ -16,9 +19,11 @@ def get_connection(include_database=True):
 
 
 def get_server_connection():
+    """Return a MySQL connection without selecting the application database."""
     return get_connection(include_database=False)
 
 def close_connection(conn, cursor=None):
+    """Close a connection and cursor safely when they are present."""
     """
     Safely closes the connection and cursor.
     """
@@ -28,9 +33,7 @@ def close_connection(conn, cursor=None):
         conn.close()
 
 def execute_query(query, params=None, commit=False):
-    """
-    Utility function to execute a query and optionally commit changes.
-    """
+    """Execute a query and optionally commit changes for the app layer."""
     global _last_error
     _last_error = None
     try:

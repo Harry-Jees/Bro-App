@@ -2,7 +2,8 @@ import customtkinter as ctk
 from design.components.card import BroCard
 from design.components.button import BroButton
 from design.components.toast import show_toast
-from database.queries.task_queries import get_pending_driver_requests, assign_driver, reject_driver_request
+from dude.assign_driver import AssignDriverPopup
+from database.queries.task_queries import get_pending_driver_requests, reject_driver_request
 from database.queries.user_queries import get_user_by_id
 
 class DriverRequestsView(ctk.CTkFrame):
@@ -58,30 +59,8 @@ class DriverRequestsView(ctk.CTkFrame):
             ).pack(side="left")
 
     def _open_assign(self, req):
-        popup = ctk.CTkToplevel(self)
-        popup.title("Assign Driver")
-        popup.geometry("350x250")
-
-        ctk.CTkLabel(
-            popup, text=f"Request #{req['request_id']}",
-            font=("Segoe UI", 16, "bold"),
-        ).pack(pady=15)
-
-        driver_entry = ctk.CTkEntry(popup, placeholder_text="Driver name / contact")
-        driver_entry.pack(pady=10, padx=30, fill="x")
-
-        def do_assign():
-            name = driver_entry.get().strip()
-            if not name:
-                show_toast(popup, "Enter a driver name", "error")
-                return
-            dude_id = self.master_window.current_user["user_id"]
-            assign_driver(req["request_id"], dude_id, name)
-            show_toast(self.master_window, "Driver assigned!", "success")
-            popup.destroy()
-            self._refresh()
-
-        BroButton(popup, text="Assign", role="dude", command=do_assign).pack(pady=15)
+        dude_id = self.master_window.current_user["user_id"]
+        AssignDriverPopup(self, req, dude_id, on_done=self._refresh)
 
     def _reject(self, req):
         dude_id = self.master_window.current_user["user_id"]

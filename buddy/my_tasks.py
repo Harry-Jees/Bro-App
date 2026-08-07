@@ -14,7 +14,6 @@ class MyTasksView(ctk.CTkFrame):
         
         self.tabs.add("Open")
         self.tabs.add("Accepted")
-        self.tabs.add("In Progress")
         self.tabs.add("Accomplished")
         
         self.refresh()
@@ -27,7 +26,6 @@ class MyTasksView(ctk.CTkFrame):
         # self.tabs is persistent, we just populate content inside each
         self._populate_tab(self.tabs.tab("Open"), [t for t in tasks if t['status'] == 'Open'])
         self._populate_tab(self.tabs.tab("Accepted"), [t for t in tasks if t['status'] == 'Assigned'])
-        self._populate_tab(self.tabs.tab("In Progress"), [])
         self._populate_tab(self.tabs.tab("Accomplished"), [t for t in tasks if t['status'] == 'Completed'])
 
     def _populate_tab(self, tab, tasks):
@@ -45,5 +43,5 @@ class MyTasksView(ctk.CTkFrame):
             ).pack(fill="x", pady=5, padx=10)
 
     def show_detail(self, task):
-        from Buddy.task_detail import TaskDetailView
+        from buddy.task_detail import TaskDetailView
         self.master_window.switch_frame(lambda master: TaskDetailView(master, task['task_id']))

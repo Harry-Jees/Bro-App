@@ -42,7 +42,7 @@ class Sidebar(ctk.CTkFrame):
 
         self.location_label = ctk.CTkLabel(
             self,
-            text=f"Location: {user.get('city', 'city_a') if user else 'city_a'}",
+            text=f"Location: {user.get('city', 'Metroville') if user else 'Metroville'}",
             font=("Segoe UI", 11),
             text_color=TEXT_MUTED,
         )

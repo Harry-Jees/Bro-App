@@ -1,6 +1,4 @@
-customtkinter
-mysql-connector-python
+customtkinter>=5.2
+mysql-connector-python>=8.0
 Pillow
 bcrypt
-mysql-connector-python>=8.0
-customtkinter>=5.2

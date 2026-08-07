@@ -46,9 +46,9 @@ class SignupScreen(ctk.CTkToplevel):
         self.role_selector.pack(pady=10)
 
         # City Selector
-        self.city_var = ctk.StringVar(value="city_a")
+        self.city_var = ctk.StringVar(value="Metroville")
         self.city_dropdown = ctk.CTkOptionMenu(
-            self.frame, values=["city_a", "city_b", "city_c"],
+            self.frame, values=["Metroville", "Greenwood", "Gateway City"],
             variable=self.city_var, fg_color=ROLE_COLOURS["buddy"],
             button_color=ROLE_COLOURS["buddy"], button_hover_color=ROLE_COLOURS["buddy"]
         )

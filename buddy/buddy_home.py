@@ -65,25 +65,25 @@ class BuddyHome(BaseWindow):
         if item == "Home":
             self.show_home()
         elif item == "Post Task":
-            from Buddy.post_task import PostTaskView
+            from buddy.post_task import PostTaskView
             self.switch_frame(PostTaskView)
         elif item == "My Tasks":
-            from Buddy.my_tasks import MyTasksView
+            from buddy.my_tasks import MyTasksView
             self.switch_frame(MyTasksView)
         elif item == "Find Bro":
-            from Buddy.find_bro import FindBroView
+            from buddy.find_bro import FindBroView
             self.switch_frame(FindBroView)
         elif item == "Request Driver":
-            from Buddy.request_driver import RequestDriverView
+            from buddy.request_driver import RequestDriverView
             self.switch_frame(RequestDriverView)
         elif item == "Chat":
-            from Buddy.buddy_chat import BuddyChatView
+            from buddy.buddy_chat import BuddyChatView
             self.switch_frame(BuddyChatView)
         elif item == "History":
-            from Buddy.buddy_history import BuddyHistoryView
+            from buddy.buddy_history import BuddyHistoryView
             self.switch_frame(BuddyHistoryView)
         elif item == "Notifications":
-            from Buddy.buddy_notifications import BuddyNotificationsView
+            from buddy.buddy_notifications import BuddyNotificationsView
             self.switch_frame(BuddyNotificationsView)
         elif item == "My Location":
             from common_pages.location_settings import LocationSettingsView

@@ -1,10 +1,10 @@
 # design/templates/theme.py
 
-PRIMARY = "#007ACC"
-PRIMARY_HOVER = "#005A9E"
+PRIMARY = "#1A6FD4"
+PRIMARY_HOVER = "#15579E"
 
-# Role Colours
-ROLE_COLOURS = {"buddy": PRIMARY, "bro": PRIMARY, "dude": PRIMARY}
+# Role Colours (BroApp_DesignDoc.md, Section 2.1)
+ROLE_COLOURS = {"buddy": "#1A6FD4", "bro": "#7B4FD4", "dude": "#D4A017"}
 
 # Theme Colours
 BG_LIGHT = ("#F7F7F8", "#2B2A2A")

@@ -83,13 +83,13 @@ class LoginScreen(ctk.CTk):
         try:
             self.withdraw()
             if role == "buddy":
-                from Buddy.buddy_home import BuddyHome
+                from buddy.buddy_home import BuddyHome
                 BuddyHome(self, user, role)
             elif role == "bro":
-                from Bro.bro_home import BroHome
+                from bro.bro_home import BroHome
                 BroHome(self, user, role)
             else:
-                from Dude.dude_dashboard import DudeDashboard
+                from dude.dude_dashboard import DudeDashboard
                 DudeDashboard(self, user, role)
         except Exception as exc:
             self.deiconify()

@@ -9,7 +9,7 @@ from design.templates.theme import FONT_HEADING, ROLE_COLOURS, SURFACE_LIGHT, TE
 class LocationSettingsView(ctk.CTkFrame):
     """Allow any authenticated role to update their active city."""
 
-    CITIES = ["city_a", "city_b", "city_c"]
+    CITIES = ["Metroville", "Greenwood", "Gateway City"]
 
     def __init__(self, master):
         super().__init__(master, fg_color="transparent")
@@ -35,11 +35,11 @@ class LocationSettingsView(ctk.CTkFrame):
 
         ctk.CTkLabel(
             card,
-            text=f"Current location: {user.get('city', 'city_a')}",
+            text=f"Current location: {user.get('city', 'Metroville')}",
             text_color=TEXT_LIGHT,
         ).pack(padx=25, pady=(25, 10), anchor="w")
 
-        self.city_var = ctk.StringVar(value=user.get("city", "city_a"))
+        self.city_var = ctk.StringVar(value=user.get("city", "Metroville"))
         ctk.CTkOptionMenu(
             card,
             values=self.CITIES,

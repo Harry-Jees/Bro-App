@@ -30,5 +30,5 @@ class TaskListView(ctk.CTkFrame):
             ).pack(fill="x", pady=5, padx=10)
 
     def show_detail(self, task):
-        from Bro.bro_task_detail import BroTaskDetailView
+        from bro.bro_task_detail import BroTaskDetailView
         self.master_window.switch_frame(lambda master: BroTaskDetailView(master, task['task_id']))

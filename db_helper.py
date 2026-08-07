@@ -1,9 +1,4 @@
-"""Small, CBSE-friendly MySQL helper functions for BroApp.
-
-All values are passed separately from SQL through ``%s`` placeholders.  Table
-and column names are controlled by the application and are validated before
-being interpolated because MySQL does not support placeholders for identifiers.
-"""
+"""Small, CBSE-friendly MySQL helper functions for BroApp."""
 
 import re
 
@@ -33,6 +28,7 @@ def get_connection(include_database=True):
 
 
 def _check_identifier(value):
+    """Validate and quote a SQL identifier for safe table or column access."""
     if not isinstance(value, str) or not _IDENTIFIER.fullmatch(value):
         raise ValueError(f"Invalid SQL identifier: {value!r}")
     return f"`{value}`"
@@ -124,7 +120,7 @@ def delete_record(table, where, params=()):
 
 
 def execute(query, params=(), commit=False):
-    """Compatibility helper for existing app queries."""
+    """Execute a query and optionally commit it for the caller."""
     connection = get_connection()
     cursor = connection.cursor(dictionary=True)
     try:

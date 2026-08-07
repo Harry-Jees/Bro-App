@@ -64,19 +64,19 @@ class BroHome(BaseWindow):
         if item == "Home":
             self.show_home()
         elif item == "Available Tasks":
-            from Bro.task_list import TaskListView
+            from bro.task_list import TaskListView
             self.switch_frame(TaskListView)
         elif item == "My Tasks":
-            from Bro.my_tasks import BroMyTasksView
+            from bro.my_tasks import BroMyTasksView
             self.switch_frame(BroMyTasksView)
         elif item == "Chat":
-            from Bro.bro_chat import BroChatView
+            from bro.bro_chat import BroChatView
             self.switch_frame(BroChatView)
         elif item == "History":
-            from Bro.bro_history import BroHistoryView
+            from bro.bro_history import BroHistoryView
             self.switch_frame(BroHistoryView)
         elif item == "Notifications":
-            from Bro.bro_notifications import BroNotificationsView
+            from bro.bro_notifications import BroNotificationsView
             self.switch_frame(BroNotificationsView)
         elif item == "My Location":
             from common_pages.location_settings import LocationSettingsView

@@ -85,19 +85,19 @@ class DudeDashboard(BaseWindow):
         if item == "Dashboard":
             self.show_dashboard()
         elif item == "All Tasks":
-            from Dude.all_tasks import AllTasksView
+            from dude.all_tasks import AllTasksView
             self.switch_frame(AllTasksView)
         elif item == "All Users":
-            from Dude.all_users import AllUsersView
+            from dude.all_users import AllUsersView
             self.switch_frame(AllUsersView)
         elif item == "Driver Requests":
-            from Dude.driver_requests import DriverRequestsView
+            from dude.driver_requests import DriverRequestsView
             self.switch_frame(DriverRequestsView)
         elif item == "Reviews":
-            from Dude.reviews_panel import ReviewsPanelView
+            from dude.reviews_panel import ReviewsPanelView
             self.switch_frame(ReviewsPanelView)
         elif item == "Notifications":
-            from Dude.dude_notifications import DudeNotificationsView
+            from dude.dude_notifications import DudeNotificationsView
             self.switch_frame(DudeNotificationsView)
         elif item == "My Location":
             from common_pages.location_settings import LocationSettingsView

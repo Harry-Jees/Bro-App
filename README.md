@@ -38,7 +38,6 @@ No in-app payments are used; payment happens offline.
 - `db_helper.py` contains the reusable MySQL CRUD helpers and transaction handling.
 - `database/queries/` contains parameterized app-specific queries.
 - `database/schema.sql` is the canonical schema used by `python -m database.setup_database`.
-- `schema.sql` is a root-level MySQL client entry point for that canonical schema.
 - Run `python -m database.seed_sample_data` to add repeat-safe demo profiles, tasks, chats, reviews, notifications, driver requests, friends, and pooling data.
 
 ## User Types

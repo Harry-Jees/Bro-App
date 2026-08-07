@@ -3,7 +3,7 @@ from design.components.button import BroButton
 from design.components.toast import show_toast
 from database.queries.task_queries import get_task_by_id, set_buddy_done
 from database.queries.user_queries import get_user_by_id, create_notification
-from Buddy.buddy_chat import BuddyChatView
+from buddy.buddy_chat import BuddyChatView
 from design.templates.theme import SURFACE_LIGHT
 
 class TaskDetailView(ctk.CTkFrame):

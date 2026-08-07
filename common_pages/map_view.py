@@ -7,7 +7,7 @@ from design.templates.theme import BORDER_LIGHT, PRIMARY, ROLE_COLOURS, TEXT_LIG
 
 
 CITY_LOCATIONS = {
-    "city_a": [
+    "Metroville": [
         {"name": "Hospital", "x": 120, "y": 100},
         {"name": "Mall", "x": 300, "y": 80},
         {"name": "Park", "x": 450, "y": 150},
@@ -19,7 +19,7 @@ CITY_LOCATIONS = {
         {"name": "Restaurant", "x": 420, "y": 420},
         {"name": "Colony", "x": 150, "y": 480},
     ],
-    "city_b": [
+    "Greenwood": [
         {"name": "Hospital", "x": 80, "y": 120},
         {"name": "Mall", "x": 260, "y": 60},
         {"name": "Park", "x": 420, "y": 130},
@@ -31,7 +31,7 @@ CITY_LOCATIONS = {
         {"name": "Restaurant", "x": 400, "y": 440},
         {"name": "Colony", "x": 130, "y": 500},
     ],
-    "city_c": [
+    "Gateway City": [
         {"name": "Hospital", "x": 150, "y": 90},
         {"name": "Mall", "x": 330, "y": 110},
         {"name": "Park", "x": 480, "y": 170},
@@ -49,9 +49,9 @@ CITY_LOCATIONS = {
 class MapView(ctk.CTkFrame):
     """Map widget with clickable markers that returns selected location name."""
 
-    def __init__(self, master, city="city_a", role="buddy", on_select=None, **kwargs):
+    def __init__(self, master, city="Metroville", role="buddy", on_select=None, **kwargs):
         super().__init__(master, fg_color="transparent", **kwargs)
-        self.city = city if city in CITY_LOCATIONS else "city_a"
+        self.city = city if city in CITY_LOCATIONS else "Metroville"
         self.role_color = ROLE_COLOURS.get(role, ROLE_COLOURS["buddy"])
         self.on_select = on_select
         self.selected_location = None

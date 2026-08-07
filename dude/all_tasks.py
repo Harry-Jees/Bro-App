@@ -25,7 +25,7 @@ class AllTasksView(ctk.CTkFrame):
 
         self.city_var = ctk.StringVar(value="All")
         ctk.CTkOptionMenu(
-            filter_frame, values=["All", "city_a", "city_b", "city_c"],
+            filter_frame, values=["All", "Metroville", "Greenwood", "Gateway City"],
             variable=self.city_var, fg_color=ROLE_COLOURS["dude"],
             button_color=ROLE_COLOURS["dude"], command=lambda _: self._refresh(),
         ).pack(side="left", padx=(0, 10))
